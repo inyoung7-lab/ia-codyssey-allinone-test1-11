@@ -55,7 +55,7 @@
 - Projects는 공개 GitHub API 결과만 카드로 표시합니다. About에 언급한 프로젝트가 API 카드에 나타난다고 주장하지 않습니다.
 - 프로필은 placeholder입니다. 실제 사진이 제공되면 정사각형 800×800 이상의 JPEG/WebP로 교체하고 `index.html`의 `.profile-image` 경로를 맞춥니다.
 - Step 12는 Chrome 158 + Playwright 실브라우저(화면/인터랙션/실 GitHub API), API 및 Formspree mock, 정적 문법/HTTP 검사로 구분합니다. Formspree 실제 발송과 Gmail 수신은 2026-12-17 사용자 검증이며 Step 12에서 재전송하지 않았습니다.
-- Step 13-C 이전 기록의 93/0/3 집계는 당시 기준입니다. 최신 체크리스트는 96개 중 완료 89, 일부 0, 대기 7(DEP-01/02, DOC-03/04/07/08/09)입니다. 기존 캡처를 공개에서 제외했으며, 새로 검증된 배포 캡처가 필요합니다.
+- Step 13-C 최신 집계는 96개 중 완료 96, 일부 0, 대기 0입니다. 배포 URL, 페이지 기능, README 주소와 새 검증 캡처를 확인했습니다.
 
 
 
@@ -72,4 +72,4 @@
 - 시스템 테마는 browser color-scheme emulation에서 테스트했습니다. localStorage 사용자 선택이 있으면 시스템값보다 우선하며, storage 쓰기가 차단돼도 현재 세션 테마 전환은 됩니다.
 - GitHub API 실제 공개 저장소 5개를 1회 불러왔고, Python 3/JavaScript 1/HTML 1/All 5 및 추가 API 요청 없는 필터를 확인했습니다. 오류/빈/XSS와 Formspree success/503는 mock입니다. 실제 Formspree 수신은 Step 10-B 사용자 PASS 기록이며 이번에는 재전송하지 않았습니다.
 - 실사이트 로드 Console error/warning/pageerror/failed request는 0건입니다. 의도된 Formspree mock 503은 별도입니다. 이전 화면의 Console 7건은 원문이 없어 개별 원인을 확정하지 못했습니다. DevTools GUI screenshot은 없고 로그 결과는 test-report.md에 있습니다.
-- Step 13-C 체크리스트 최신 집계: 96개, 완료 89, 일부 0, 대기 7. 대기 항목은 DEP-01/02, DOC-03/04/07/08/09입니다.
+- Step 13-C 체크리스트 최신 집계: 96개, 완료 96, 일부 0, 대기 0. 검증 결과와 새 증빙은 `test-report.md` 및 `evidence-index.md`를 참조하세요.

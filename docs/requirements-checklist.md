@@ -87,17 +87,17 @@
 | BONUS-02 | Hero 타이핑 효과 | `js/main.js`, `index.html` | 타이핑과 완료 상태 확인 | 완료 (Step 08~10 구현 및 기록된 검증) |
 | BONUS-03 | Formspree 실제 이메일 전송 | `js/contact.js`, `index.html` | Formspree 제출 기록과 실제 받은 편지함 확인 | 완료 (실제 사용자 수동 검증, 2026-12-17) |
 | BONUS-04 | `prefers-color-scheme` 시스템 테마 감지 | `js/theme.js`, `css/style.css` | Chrome media emulation으로 시스템 선호도 변경 및 사용자 저장값 우선 확인 | 완료 (Playwright Chrome emulation 확인; 물리 OS 설정 변경은 미실행) |
-| DEP-01 | GitHub Pages 배포 | GitHub 저장소 설정 | 공개 배포 URL 접속 | 대기 |
-| DEP-02 | 배포 URL에서 전체 기능 검증 | 배포 사이트 | 배포 환경 테스트 기록 | 대기 |
+| DEP-01 | GitHub Pages 배포 | GitHub 저장소 설정 | 공개 배포 URL 접속 | 완료 (main / root에서 제공, HTTPS 200 확인) |
+| DEP-02 | 배포 URL에서 전체 기능 검증 | 배포 사이트 | 배포 환경 테스트 기록 | 완료 (Chrome Playwright 배포 회귀 30/30 PASS, API/Formspree mock 구분) |
 | DOC-01 | README 프로젝트 설명 작성 | `README.md` | 내용 검토 | 완료 (Step 02~04 구현) |
 | DOC-02 | README 사용 기술 기재 | `README.md` | 내용 검토 | 완료 (Step 02~04 구현) |
-| DOC-03 | README 배포 URL 기재 | `README.md` | URL 접속 확인 | 대기 |
-| DOC-04 | README 스크린샷 포함 | `README.md`, `screenshots/` | 공개 캡처 출처/내용 검증 및 상대 경로 이미지 확인 | 대기 (기존 로컬 캡처는 검증 불가로 공개에서 제외; 새 배포 캡처 필요) |
+| DOC-03 | README 배포 URL 기재 | `README.md` | URL 접속 확인 | 완료 (README 링크 및 HTTP 200 확인) |
+| DOC-04 | README 스크린샷 포함 | `README.md`, `screenshots/` | 공개 캡처 출처/내용 검증 및 상대 경로 이미지 확인 | 완료 (배포 URL에서 새로 캡처·육안 검토한 desktop/mobile/dark 이미지 연결) |
 | DOC-05 | README에 스크롤 기준값 명시 | `README.md` | 300px/60px 기준 확인 | 완료 (구현 및 정적 검사) |
 | DOC-06 | README에 Observer 임계값 명시 | `README.md` | threshold 0.2 기재 확인 | 완료 (구현 및 정적 검사) |
-| DOC-07 | 데스크톱 스크린샷 확보 | `screenshots/` | 배포된 사이트의 검증된 Playwright Chrome 캡처 확인 | 대기 (기존 로컬 캡처 공개 제외; 새 배포 캡처 필요) |
-| DOC-08 | 모바일 스크린샷 확보 | `screenshots/` | 배포된 사이트 375px 및 모바일 메뉴 캡처 확인 | 대기 (기존 로컬 캡처 공개 제외; 새 배포 캡처 필요) |
-| DOC-09 | 다크 모드 스크린샷 확보 | `screenshots/` | 배포된 사이트 다크 모드 캡처 및 검토 | 대기 (기존 로컬 캡처 공개 제외; 새 배포 캡처 필요) |
+| DOC-07 | 데스크톱 스크린샷 확보 | `screenshots/` | 배포된 사이트의 검증된 Playwright Chrome 캡처 확인 | 완료 (1024/1280/1440px 캡처 확인) |
+| DOC-08 | 모바일 스크린샷 확보 | `screenshots/` | 배포된 사이트 375px 및 모바일 메뉴 캡처 확인 | 완료 (375×812 전체 및 메뉴 열림 캡처 확인) |
+| DOC-09 | 다크 모드 스크린샷 확보 | `screenshots/` | 배포된 사이트 다크 모드 캡처 및 검토 | 완료 (1440px 다크 테마 배포 캡처 확인) |
 | QA-01 | 최신 Chrome에서 정상 동작 확인 | 테스트 기록 | Chrome 버전, Console/Network, 뷰포트 및 기능 결과 기록 | 완료 (설치된 Chrome 158 headless Playwright 실브라우저 검사) |
 
 | BAS-06 | favicon 연결 및 SVG 아이콘 제공 | index.html, images/favicon.svg | favicon 요청 상태 및 브라우저 탭 표시 확인 | 완료 (Step 02~04 구현) |
@@ -106,7 +106,7 @@
 
 - 기존 Hero 핵심 문구 보존, title/meta description 갱신, About에 확인된 학업·프로젝트·과정·발표·성과 반영. 학습 기술과 사용 경험을 구분했고 학부연구생 활동은 2027년 1월 예정으로 표현했습니다.
 - 프로필은 기존 placeholder이며 실제 사진은 제공되지 않았습니다. Projects 카드는 GitHub API 응답만 사용합니다.
-- Step 13-C 재분류: 기존 스크린샷은 출처/화면을 재검증할 수 없어 공개에서 제외했습니다. DOC-04/07/08/09는 새 배포 캡처가 검증될 때까지 대기입니다.
+- Step 13-C 최종: ID 96개, 중복 0. 배포 URL, 전체 기능, README URL 및 새 검증 캡처를 확인해 완료 96, 일부 0, 대기 0입니다.
 - 실제 브라우저, mock, 정적 및 HTTP 결과는 `test-report.md`의 Step 12 기록을 참조하세요.
 
 
@@ -114,11 +114,10 @@
 ## Step 01–11-B QA 상태 요약
 
 완료는 구현 및 기록된 검증을 마친 항목, 대기는 배포와 배포 URL처럼 아직 수행하지 않은 항목입니다.
-- 완료: 89
+- 완료: 96
 - 일부: 0
 - 진행 중: 0
-- 대기: 7
-- 대기: DEP-01, DEP-02, DOC-03, DOC-04, DOC-07, DOC-08, DOC-09 (배포, 실제 URL 검증, 공개 스크린샷)
+- 대기: 0
 - 96개 ID가 모두 고유하며 중복은 없습니다.
 
 ## Step 11-B — Playwright Chrome 최종 QA (2026-12-17)
@@ -133,4 +132,4 @@
 - Console/Network: 실제 페이지 로드에서 error/warning/page error/failed request 0건. HTML/CSS/4 JS/favicon.svg/profile SVG 및 GitHub API 성공 응답을 확인했습니다. 의도된 Formspree mock 503은 브라우저의 resource error 1건을 발생시켜 테스트 실패 응답으로 분류했습니다. 이전 사용자 화면 Console 오류 7건은 메시지 원문이 없어 개별 원인을 확정할 수 없습니다. 격리 headless 환경에는 확장 프로그램이 없습니다.
 - 로컬 `debug.log`의 Chrome Crashpad CreateFile 권한 거부는 페이지 Console과 무관합니다. 기존 `.gitignore`의 `debug.log` 제외 규칙을 확인했습니다.
 - 실제 Chrome screenshot을 생성·열어 검토했고 mock 화면에는 파일명/증빙 색인에 mock을 표시했습니다. DevTools 창 자체 캡처는 확보하지 않았습니다.
-- Step 13-C 전 기존 기록: 완료 93, 일부 0, 대기 3. Step 13-C에서 검증 불가능한 기존 캡처를 제출에서 제외해 DOC-04/07/08/09를 대기로 재분류했습니다. 배포 완료와 새 증빙 전까지 DEP-01/02, DOC-03/04/07/08/09는 대기입니다.
+- Step 13-C 최종: Pages `main / (root)` 설정과 공개 HTTPS URL 200을 확인했습니다. Chrome Playwright에서 375×812, 768×1024, 1024×768, 1280×720, 1440×900과 기능 회귀 30/30 PASS. 새 스크린샷 9개를 확인해 README/증빙 색인에 추가했습니다. 96개 ID, 중복 0, 완료 96/일부 0/대기 0. 실제 Formspree 요청은 0회입니다.

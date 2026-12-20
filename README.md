@@ -39,18 +39,30 @@ Visual Studio Code에서 프로젝트 폴더를 열고 Live Server 확장으로 
 
 저장소: [ia-codyssey-allinone-test1-11](https://github.com/inyoung7-lab/ia-codyssey-allinone-test1-11)
 
-예상 GitHub Pages URL: https://inyoung7-lab.github.io/ia-codyssey-allinone-test1-11/
+배포 URL: [https://inyoung7-lab.github.io/ia-codyssey-allinone-test1-11/](https://inyoung7-lab.github.io/ia-codyssey-allinone-test1-11/)
 
-배포 상태 및 URL 접속은 Step 13-C 진행 중이며, Pages 활성화와 실제 URL 확인이 끝나기 전에는 배포 완료로 표시하지 않습니다. 기존 브라우저 캡처는 출처를 재검증할 수 없어 공개 저장소에서 제외하고 로컬 `screenshots/`에 보존합니다. 실제 Formspree 수신 증빙은 사용자가 별도 관리합니다.
+GitHub Pages는 `main` 브랜치의 `/ (root)`에서 제공합니다. Step 13-C에서 공개 URL의 HTTP 200 및 배포 화면을 확인했습니다. 이전 로컬 캡처는 공개 대상에서 제외하고, 배포 URL에서 새로 생성해 확인한 캡처만 포함합니다. 실제 Formspree 수신 증빙은 사용자가 별도 관리합니다.
 
 ## 현재 확인 결과
 
-- Live Server `http://127.0.0.1:5500/index.html`에서 설치된 Chrome 158.0.8127.108 headless를 Playwright로 실행했습니다.
-- 실제 페이지 Console error/warning/page error/failed request는 0건입니다. HTML/CSS/4개 JavaScript/favicon.svg/profile-placeholder.svg는 모두 HTTP 200을 반환했습니다. 실제 GitHub 공개 저장소 5개를 로드하고 Python 3, JavaScript 1, HTML 1, All 5개의 결과 및 재요청 없는 필터 동작을 확인했습니다.
+- 공개 GitHub Pages URL에서 설치된 Chrome 158.0.8127.108 headless를 Playwright로 실행했습니다.
+- HTTP 200. Console error/warning/page error/failed request는 0건입니다. 실제 GitHub 공개 저장소 6개를 로드하고 CSS 1, Python 3, JavaScript 1, HTML 1, All 6의 결과 및 재요청 없는 필터 동작을 확인했습니다. 5개 viewport 모두 가로 overflow가 없습니다.
 - Formspree는 이번 QA에서 mock만 수행해 실제 요청 0회입니다. 2026-12-17 사용자 실제 제출과 Gmail 수신은 이전 검증 PASS 기록입니다.
-- Step 13-C 갱신: 체크리스트 96개 중 완료 89, 일부 0, 대기 7입니다. 대기 항목은 DEP-01/02, DOC-03/04/07/08/09이며 배포 및 검증된 새 캡처가 필요합니다.
+- Step 13-C 갱신: 체크리스트 96개 중 완료 96, 일부 0, 대기 0입니다. DEP-01/02, DOC-03/04/07/08/09를 배포 URL과 새 캡처로 확인했습니다.
 
-검증된 배포 화면은 Step 13-C 완료 후 새로 캡처해 증빙 색인에 기록합니다. 기존 로컬 캡처는 출처를 공개 검증할 수 없어 제출 저장소에는 포함하지 않습니다.
+### 배포된 데스크톱 — 1440×900
+
+![GitHub Pages 배포 화면, 1440×900](screenshots/step13-desktop-1440-full.png)
+
+### 배포된 모바일 — 375×812
+
+![GitHub Pages 배포 화면, 375×812](screenshots/step13-mobile-375-full.png)
+
+### 배포된 다크 테마 — 1440×900
+
+![GitHub Pages 다크 테마, 1440×900](screenshots/step13-dark-1440-full.png)
+
+추가 viewport, 열린 모바일 메뉴 및 실제 GitHub API 필터 화면은 [증빙 색인](docs/evidence-index.md)에 있습니다.
 
 ## Step 12 콘텐츠 QA 판정
 
@@ -58,7 +70,7 @@ Visual Studio Code에서 프로젝트 폴더를 열고 Live Server 확장으로 
 - 기존 Hero 핵심 문구를 유지하고 title/meta description을 실제 내용에 맞췄습니다. Projects는 공개 GitHub API 응답만 표시하며 정적 프로젝트 카드를 추가하지 않았습니다.
 - Chrome 158 + Playwright에서 375×812, 768×1024, 1024×768, 1280×720, 1440×900을 확인했습니다. 가로 overflow가 없고 핵심 메뉴·스크롤·테마·애니메이션·API 필터·문의 폼 mock 회귀가 통과했습니다. 실제 Formspree 요청은 0회였습니다.
 - 프로필은 기존 `images/profile-placeholder.svg`를 유지했습니다. 실사진 교체 시 정사각형 800×800 이상의 JPEG/WebP를 권장하며 `index.html`의 프로필 이미지 경로를 바꾸면 됩니다.
-- Step 12 로컬 QA 기록은 [테스트 리포트](docs/test-report.md)에 보존했습니다. Step 13-C에서 검증할 수 없는 기존 캡처를 공개 대상에서 제외했으며, 배포 및 새 캡처는 아직 대기 중입니다.
+- Step 12 로컬 QA 기록은 [테스트 리포트](docs/test-report.md)에 보존했습니다. Step 13-C 배포 URL 회귀 검증은 30/30 통과했고 실제 Formspree 전송은 0회입니다.
 
 ## Step 11-B 최종 판정
 

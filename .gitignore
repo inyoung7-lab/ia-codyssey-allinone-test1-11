@@ -26,5 +26,6 @@ coverage/
 __pycache__/
 *.py[cod]
 
-# Unverified local screenshots; keep submission evidence private until re-captured
-screenshots/
+# Keep old screenshots private; allow only newly verified deployment captures
+screenshots/*
+!screenshots/step13-*.png

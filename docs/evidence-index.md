@@ -16,4 +16,18 @@
 
 ## Step 13-C 새 증빙
 
-배포 URL에서 실행한 회귀 검증과 새 스크린샷은 실제 완료 후에만 파일명, viewport, 데이터 출처 및 검증 결과를 기록합니다.
+배포 URL `https://inyoung7-lab.github.io/ia-codyssey-allinone-test1-11/`에서 새로 캡처하고 직접 검토했습니다. 각 화면은 Playwright를 통해 공개 URL에서 실행됐고, 표시된 GitHub 프로젝트 데이터는 실제 공개 API 응답입니다. Contact 폼은 비어 있으며 실제 전송은 하지 않았습니다.
+
+| 파일 | 화면 | 확인 |
+|---|---|---|
+| `screenshots/step13-mobile-375-full.png` | 375×812 모바일 전체 페이지 | 실제 API 데이터, overflow 없음 |
+| `screenshots/step13-tablet-768-full.png` | 768×1024 태블릿 전체 페이지 | 실제 API 데이터, overflow 없음 |
+| `screenshots/step13-desktop-1024-full.png` | 1024×768 데스크톱 전체 페이지 | 실제 API 데이터, overflow 없음 |
+| `screenshots/step13-desktop-1280-full.png` | 1280×720 데스크톱 전체 페이지 | 실제 API 데이터, overflow 없음 |
+| `screenshots/step13-desktop-1440-full.png` | 1440×900 데스크톱 전체 페이지 | 실제 API 데이터, overflow 없음 |
+| `screenshots/step13-mobile-menu-open.png` | 모바일 메뉴 열림 | 배포 화면에서 메뉴 표시 확인 |
+| `screenshots/step13-github-live.png` | 실제 GitHub 저장소 카드 화면 | 실제 API 응답, 전체 6개 저장소 |
+| `screenshots/step13-github-python-live.png` | Python 언어 필터 | 실제 API 데이터, Python 3개, 추가 요청 없음 |
+| `screenshots/step13-dark-1440-full.png` | 1440×900 다크 테마 | 배포 화면에서 색상/콘텐츠 확인 |
+
+개인 정보, 폼 입력값 또는 synthetic Formspree 성공 화면은 캡처에 포함하지 않았습니다.

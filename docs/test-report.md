@@ -232,4 +232,31 @@ Windows 컴퓨터 사용 도구에서 Chrome 대상 창이 최소화 상태로 �
 - Formspree mock은 실제 이메일 전송 증빙이 아니며 Step 12 중 실제 전송은 0회입니다.
 
 Step 12 회귀 판정: PASS. 체크리스트는 96개 고유 ID, 완료 93, 일부 0, 대기 3 (DEP-01, DEP-02, DOC-03)입니다.
+
+## Step 13-C — 공개 GitHub Pages 배포 회귀 (2026-12-21)
+
+### 배포
+
+- 저장소: `https://github.com/inyoung7-lab/ia-codyssey-allinone-test1-11`; branch `main`; commit `08eadad` (`Prepare portfolio for GitHub Pages deployment`). 일반 push가 성공했고 force push는 사용하지 않았습니다.
+- GitHub Pages 설정: Deploy from a branch → `main` / `(root)`. HTTPS가 기본 도메인에서 강제됩니다.
+- 공개 주소 `https://inyoung7-lab.github.io/ia-codyssey-allinone-test1-11/`에서 HTTP 200 및 포트폴리오 title/H1을 확인했습니다. 공개 GitHub API의 6개 저장소 카드가 렌더됐고 모든 이미지가 로드됐습니다.
+- 1차 요청은 Pages 게시가 완료되기 전 404였고, 이후 재확인에서 200이 반환됐습니다. 이 초기 404는 최종 실패가 아닙니다.
+
+### Playwright 실브라우저 결과
+
+- 환경: 설치된 Chrome과 `%TEMP%\my-portfolio-qa-playwright`의 임시 Playwright. 프로젝트 의존성을 추가하지 않았습니다.
+- 전체 체크: 30/30 PASS. 최종 브라우저 세션에서 Console error 0, warning 0, page error 0, failed request 0, 예상하지 않은 4xx/5xx 0.
+- 반응형: 375×812, 768×1024, 1024×768, 1280×720, 1440×900에서 Hero/주요 섹션/API 카드가 보이고 `document/body` 가로 overflow가 없습니다.
+- 인터랙션: 모바일 메뉴 열기/닫기, Escape 포커스 복귀, 메뉴 앵커 이동, 헤더 59/60px 경계, Top 버튼 299/300px 경계, Top 이동, Intersection Observer reveal 확인.
+- Projects: 실제 GitHub API 6개 카드, Python 필터 3개 결과, 언어 필터 조작에서 추가 API 요청 없음. 별도 mock 페이지에서 API 403 재시도/성공과 빈 응답 표시 확인.
+- 테마/모션: 다크 테마 설정 및 저장 확인. `prefers-reduced-motion` 모드에서 콘텐츠가 표시됩니다.
+- 문의 폼: 필수값/잘못된 이메일 차단, Formspree mock 성공 때 초기화, mock 503 때 입력 보존/재시도 가능 확인. 모든 Formspree 요청은 Playwright route로 차단된 mock이며 실제 서버로 전송한 요청은 0회.
+- 59px 경계의 첫 관찰은 부드러운 스크롤 애니메이션이 진행 중일 때 측정돼 위치가 60px였습니다. 시험 페이지에서 스크롤 동작을 고정하고 다시 확인한 결과 59/60 및 299/300 경계가 모두 정확했습니다. 애플리케이션 소스는 변경하지 않았습니다.
+
+### 공개 캡처 및 제출 상태
+
+- 기존 출처 미검증 캡처 29개는 로컬 `screenshots/`에 보존했고 제출에서 제외했습니다.
+- 배포 URL의 실제 화면을 다시 캡처해 9개 파일을 `screenshots/step13-*.png`로 생성, 열어 확인했습니다. 전체 viewport 캡처는 reveal 애니메이션 완료 후 생성했습니다. 공개 이미지에는 실제 이메일·폼 데이터가 없고 성공/오류 폼 화면은 mock 상태를 사용하지 않았습니다.
+- README의 배포 URL과 데스크톱/모바일/다크 캡처 링크를 갱신하고 증빙 색인을 추가했습니다.
+- 체크리스트: ID 96개, 고유 96, 중복 0, 완료 96, 일부 0, 대기 0. DEP-01, DEP-02, DOC-03을 포함한 최종 확인은 완료입니다.
 - Step 11-B 판정: PASS (로컬 Live Server/설치 Chrome 158 기준). GitHub Pages/배포 URL 미검증은 본 QA 범위 밖입니다.
