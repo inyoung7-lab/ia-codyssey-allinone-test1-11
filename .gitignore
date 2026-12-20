@@ -1,0 +1,30 @@
+﻿# OS 및 편집기 임시 파일
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Local diagnostic log
+debug.log
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Dependencies, generated test output, and local tooling
+node_modules/
+playwright-report/
+test-results/
+coverage/
+.playwright/
+.codex/
+
+# Local logs and editor/OS caches
+*.log
+.cache/
+__pycache__/
+*.py[cod]
+
+# Unverified local screenshots; keep submission evidence private until re-captured
+screenshots/

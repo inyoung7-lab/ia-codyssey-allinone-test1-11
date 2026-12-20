@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="title description">
+  <title id="title">프로필 이미지 자리표시자</title>
+  <desc id="description">파란 배경 위에 사람 모양 아이콘이 있는 임시 프로필 그림</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dbeafe"/>
+      <stop offset="1" stop-color="#bfdbfe"/>
+    </linearGradient>
+  </defs>
+  <circle cx="240" cy="240" r="240" fill="url(#background)"/>
+  <circle cx="240" cy="186" r="78" fill="#2563eb" opacity=".82"/>
+  <path d="M95 421c10-91 67-143 145-143s135 52 145 143" fill="#2563eb" opacity=".82"/>
+  <circle cx="382" cy="91" r="22" fill="#fff" opacity=".7"/>
+  <circle cx="103" cy="130" r="12" fill="#fff" opacity=".6"/>
+</svg>

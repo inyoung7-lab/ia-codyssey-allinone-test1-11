@@ -1,0 +1,112 @@
+﻿# 개발 로그
+
+## Step 01 — 요구사항 분석, 환경 구축 및 최종 보완
+
+- 날짜: 2026-12-17
+- 결과: 기본 구조와 문서, favicon을 구성했습니다. Live Server에서 HTML/CSS/JavaScript/favicon 요청이 HTTP 200을 반환했습니다. Console의 7개 오류 원인과 브라우저 favicon 표시는 추후 확인이 필요합니다.
+
+## Step 02 — 콘텐츠 및 UI 설계
+
+- 날짜: 2026-12-17
+- 확정 입력: 사용자가 제공한 이름/학교/과정/성과/GitHub 정보와 Blue & White 디자인, 한글 본문+영문 제목을 반영했습니다.
+- 산출물: `docs/ui-design.md`에 페이지 구성, 공개 정보 범위, 시각 스타일, 레이아웃과 구현 범위를 기록했습니다.
+- 개인정보 처리: 승인되지 않은 학점, 전화번호, 개인 이메일, 주소는 넣지 않았습니다. 실제 사진이 없어 임시 벡터 자리표시자를 만들고 이를 명시했습니다.
+- 검증: 설계 문서와 HTML 콘텐츠를 대조했습니다.
+
+## Step 03 — 시맨틱 HTML 구현
+
+- 날짜: 2026-12-17
+- 구현: Header/Nav/Main, Hero/About/Skills/Projects/Contact section, article 카드, Footer와 고유 ID를 구성했습니다. 앵커 링크, skip link, alt, label/id 연결을 포함했습니다.
+- 미구현 표기: GitHub 프로젝트 연동 예정 상태는 API 오류/빈 결과로 오인되지 않도록 별도 안내했습니다. Formspree 전송 전이라 입력/제출 컨트롤은 비활성화하고 안내 문구를 표시했습니다.
+- 범위 제한: 기존 CSS 및 4개 defer 스크립트 연결을 유지했으며 인라인 스타일과 인라인 이벤트는 사용하지 않았습니다.
+
+## Step 04 — CSS 디자인 구현
+
+- 날짜: 2026-12-17
+- 구현: 색상/폰트/간격/모서리/그림자 변수, 다크 테마 변수, 모바일 퍼스트 스타일, Flexbox, Grid, hover/transition/box-shadow, 768px 및 1024px 브레이크포인트, reduced-motion 처리를 추가했습니다.
+- 모바일 접근성 결정: 메뉴 동작 JavaScript가 아직 없으므로 작은 화면에서도 섹션 링크를 계속 표시합니다. 햄버거와 테마 버튼은 설명과 함께 비활성 표시했습니다.
+- 검증: 코드 정적 점검 및 Live Server HTTP 상태를 테스트 리포트에 기록했습니다. 브라우저별 시각 및 실제 폭 확인은 가능 여부를 별도 기록합니다.
+
+## 미완료 및 다음 단계
+
+- JavaScript 인터랙션, GitHub API, 폼 검증 및 Formspree 전송은 구현하지 않았습니다.
+- GitHub Pages 배포, push, 실제 사진 적용은 진행하지 않았습니다.
+- 데스크톱/태블릿/모바일 스크린샷은 사용자 별도 캡처 자료로 관리하며 아직 확보되지 않았습니다.
+
+## Step 05~07 — JavaScript 인터랙션, 테마 및 스크롤 효과
+
+- 날짜: 2026-12-17
+- Step 05: 모바일 메뉴 토글/ARIA 동기화, 메뉴 링크 및 Escape 닫기, 768px 화면 전환 초기화, 내부 앵커 스무스 스크롤, 60px 네비게이션 상태, 300px Top 버튼을 구현했습니다. 초기 스크롤 상태도 페이지 로드에서 계산합니다.
+- Step 06: `portfolio-theme` 저장값을 검증해 복원하고, 저장값이 없을 때 시스템 테마를 적용합니다. 버튼은 현재 테마, 아이콘, ARIA 상태를 함께 갱신합니다. localStorage 오류는 잡아서 페이지 동작을 유지합니다.
+- Step 07: threshold 0.2의 Intersection Observer로 등장 클래스를 적용하고 한 번 보인 항목은 관찰 해제합니다. API 미지원/오류/reduced-motion에서는 콘텐츠가 감춰지지 않습니다.
+- 보너스: Hero 역할 문구를 `textContent`/`setTimeout`으로 한 번 타이핑하며 reduced-motion이면 전체 문구를 바로 보여줍니다. 시스템 다크 테마 감지도 적용했습니다.
+- 모바일 회귀 보완: JS 메뉴 설정을 마치기 전에는 메뉴 링크가 계속 보이며, 기능이 준비된 뒤 모바일에서 닫힌 상태로 접힙니다. Hero eyebrow은 sticky 헤더가 문서 흐름을 차지하고 스크롤 여백도 있어 상단 제목에 적용되는 고정 오버레이가 없습니다.
+- 검증: Node.js v24.14.1의 `node --check`가 main.js와 theme.js에서 오류 없이 끝남. Live Server GET 요청 8개가 모두 200. 정적 소스 검사 수행.
+- 브라우저 제약: Chrome 창이 자동 제어 도구에서 최소화 상태로 보고되어 메뉴/키보드/임계값/테마 지속성/reduced-motion 실제 동작은 직접 확인하지 못했습니다. 따라서 상호작용 요구사항은 체크리스트에서 부분 구현으로 남겼습니다.
+- 범위 제한: 문의 검증/Formspree, GitHub API/필터, 사진 교체, GitHub push 및 Pages 배포는 미실행.
+
+## Step 08~10 — 문의 검증, GitHub API 및 언어 필터
+
+- 날짜: 2026-12-17
+- Step 08: 이름/이메일/메시지 필수값과 이메일 형식 검증, 필드별 오류 및 ARIA 상태, 첫 오류 필드 포커스, 입력 후 재검증을 구현했습니다. Formspree endpoint는 빈 문자열로 유지했습니다. 실제 브라우저에서 빈 제출, 잘못된 이메일, 수정 후 오류 제거, 유효값의 검증 완료 안내를 확인했습니다. 안내에 따라 이메일은 전송하지 않았습니다.
+- Step 09: 공개 저장소 API 조회, 페이지 제한, 요청 취소/최신 응답 보호, loading/success/error/empty 상태, 재시도, 403/404/429, 네트워크/응답 오류 안내, 데이터 HTML 이스케이프 및 GitHub URL 검증을 구현했습니다. 실제 Chrome에서 계정 저장소 5개 응답을 확인했고, mock 테스트로 빈 응답/오류 코드/재시도/악성 문자열 렌더링을 검증했습니다.
+- Step 10: API 결과에서 언어 필터를 만들고 All 복원, 빈 필터 결과, aria-pressed 동기화 및 재요청 없는 필터링을 구현했습니다. 브라우저에서 Python 선택 결과 3개를 확인했습니다. 코드 테스트에서 필터 변경 시 fetch를 다시 하지 않는 것도 확인했습니다.
+- 이 단계에서는 Formspree endpoint가 비어 있어 실제 전송하지 않았습니다. 가상 테스트 값으로 입력 검증만 확인했으며, 실제 전송 및 수신 결과는 아래의 후속 수동 검증 항목에 기록했습니다.
+- 검증: 네 JavaScript 파일 `node --check` 통과, Live Server 자산 8개 HTTP 200, mock 시나리오 통과. 실제 GitHub API는 Chrome에서 성공했으며 PowerShell HTTPS 요청은 TLS 오류로 실패하여 이를 별도 기록했습니다.
+- 미완료: 실제 Formspree endpoint/전송, 시스템 테마 변경, 60px 경계값 브라우저 확인, 화면별 overflow, 기존 Chrome Console 오류 원인, 제출 스크린샷 자료.
+
+## Step 10-B — Formspree 전송 연동과 mock 검증 (사용자 실전송 전 기록)
+
+- 날짜: 2026-12-17
+- 사용자가 제공한 Formspree endpoint를 폼 `action`과 `js/contact.js` 설정에 연결하고 `method="post"`를 명시했습니다. 이름/이메일/메시지의 `name` 속성은 기존 값을 유지했습니다.
+- 필수값/이메일 검증 후에만 fetch POST, FormData, `Accept: application/json` 헤더로 보냅니다. 전송 중 중복 제출을 막고, HTTP 성공일 때만 폼을 초기화합니다. HTTP/네트워크 오류는 값을 보존하고 버튼을 복구해 재시도할 수 있습니다.
+- 화면 안내를 Formspree 처리 안내로 변경하고 기본 버튼 문구를 “문의 보내기”로 맞췄습니다.
+- mock 테스트에서 빈 필드/잘못된 이메일 차단, POST 설정 및 FormData 내용, 전송 중 상태, 중복 제출 차단, 성공 초기화, HTTP/네트워크 오류 값 보존, 실패 후 재시도를 확인했습니다. 실제 endpoint로 요청하지 않았습니다.
+- 당시에는 실제 전송과 이메일 수신이 사용자 수동 테스트에 남아 있었습니다. 이후 결과는 아래 실제 수동 전송 기록에서 갱신했습니다.
+
+## Step 10-B 실제 수동 전송 확인 — 2026-12-17
+
+- 사용자가 한 차례 문의를 제출해 웹사이트 성공 메시지, Formspree Submissions의 수신 기록, Spam 분류 후 Inbox 등록, Gmail의 Formspree 문의 이메일 수신을 확인했습니다.
+- 이름/이메일/메시지 세 필드 전달을 검증했습니다. 주소나 메시지의 사적인 내용은 이 공개 개발 로그에 저장하지 않았습니다.
+- Step 10-B 최종 판정: PASS. 이 기록을 추가하면서 실제 전송은 재시도하지 않았습니다.
+- 증빙 이미지와 제출 상세는 사용자 별도 관리 자료로 색인에 기재했습니다. 로컬 캡처 파일 여부는 추정하지 않았습니다.
+
+
+## Step 11 — 정적 QA, mock 회귀 및 접근성 수정
+
+- 날짜: 2026-12-17
+- HTML 정적 검사에서 Projects 섹션의 과한 닫는 `div` 하나를 발견해 제거했습니다. 재검사에서 태그 스택/ID/내부 anchor/image alt/label/ARIA 참조 오류가 없었습니다.
+- 대비 토큰 계산에서 라이트 muted 배경의 작은 secondary 문구와 양 테마의 강조 텍스트 조합이 부족한 것을 발견했습니다. 색인 변수, 폼 테두리, 키보드 포커스 인디케이터를 테마별로 보완했습니다. 대표 텍스트 쌍은 재계산 결과 4.95:1 이상이며 dark accent 강조 텍스트는 7.40:1입니다.
+- menu/scroll/observer/theme mock 시나리오 통과, 네 JS 파일 문법 검사 통과, Live Server 자산 8개 HTTP 200. GitHub API와 문의 폼은 과거 mock 검증을 참조했고 외부 재요청/실제 문의 재전송은 하지 않았습니다.
+- Windows Chrome 창 상태 캡처에 실패하여 DevTools Console과 4개 지정 viewport 실화면 검증은 수행하지 못했습니다. 관련 항목은 PASS 처리하지 않았습니다.
+- 현재 판정 PARTIAL. Git/GitHub 초기화, push, Pages 배포 및 Step 12는 미실행.
+
+
+## Step 11-B — Playwright Chrome QA 및 증빙 확보
+
+- 날짜: 2026-12-17
+- Playwright는 `%TEMP%` 임시 설치로 사용했고 Chrome 158.0.8127.108 headless를 실행했습니다. Chromium 설치 디렉터리 권한 오류가 있었지만 설치된 Chrome을 직접 지정해 검증했습니다. 프로젝트 의존성은 변경하지 않았습니다.
+- `127.0.0.1:5500` Live Server에서 다섯 viewport를 측정하고 전체 페이지를 캡처했습니다. overflow는 없었고 메뉴/Escape/포커스/앵커/브레이크포인트, scroll 경계 59/60·299/300, Top 버튼, Observer, 타이핑, reduced-motion, 테마 및 저장소 오류 fallback을 확인했습니다.
+- 브라우저에서 실제 GitHub API로 공개 저장소 5개를 확인했습니다. 기능 테스트 중 페이지 reload가 있어 성공 요청이 여러 번 발생했으며, 필터 변경 자체는 추가 요청을 만들지 않는 것을 별도로 확인했습니다. API 오류/빈/XSS 및 Formspree 성공·실패는 mock으로 검사했습니다. 실제 Formspree 요청은 0회입니다.
+- 프로젝트 페이지 실로드에서 Console error/warning/pageerror/failed request 0건, HTML/CSS/4 JS/favicon/profile SVG HTTP 200. mock 503은 기대한 실패 결과입니다. Crashpad access denied가 debug.log에 있으나 브라우저 페이지 Console과 별개이며 `.gitignore`의 기존 로그 제외 규칙을 유지했습니다.
+- Playwright 캡처 파일을 `screenshots/`에 저장하고 대표 데스크톱/태블릿/모바일/다크 화면을 열어 확인했습니다. README와 증빙 색인을 갱신했습니다. 공개 문서에는 이메일 주소를 넣지 않았습니다.
+- 프로젝트 소스는 수정하지 않았습니다. 체크리스트 96개 ID를 보존, 중복 0개; 완료 93, 일부 0, 대기 3(DEP-01/02, DOC-03). Git 초기화/commit/push, Pages 배포, Step 12는 수행하지 않았습니다.
+
+## Step 12 — 포트폴리오 콘텐츠 및 제출 완성도 (2026-12-17)
+
+- Hero 핵심 문구는 유지하고 title/meta description을 갱신했습니다. About은 학업, 학습/활용 기술, PoseFit과 AI Travel Planner 개발 경험, 코디세이 과정, 우수교육생 선정 및 FitLog-AI MEET-UP 발표를 사실에 맞게 정리했습니다. 2027년 1월 학부연구생 활동은 예정으로 표시했습니다.
+- Skills의 상태 문구를 학습 중/프로젝트 사용 경험으로 구분했습니다. 실사진이 제공되지 않아 기존 profile placeholder를 유지했습니다. 교체 시 정사각형 800×800 이상의 JPEG/WebP를 권장하며 `index.html`의 이미지 경로를 바꾸면 됩니다.
+- GitHub API 기반 Projects, 언어 필터, 기존 레이아웃/색상/다크 모드는 유지했습니다. 저장소 설명 fallback 문구만 다듬었습니다. Formspree 실제 전송은 재실행하지 않았습니다.
+- Chrome 158 + 임시 Playwright로 다섯 viewport와 핵심 회귀 시나리오를 확인하고 `screenshots/step12-01`~`13`을 생성했습니다. 상세 결과와 mock/live 구분은 `test-report.md`, `evidence-index.md`를 참조하세요.
+- 최종 체크리스트 96개 ID, 중복 0, 완료 93/일부 0/대기 3. Step 12 로컬 판정 PASS. Git 초기화/commit/push 및 Pages 배포는 하지 않았습니다.
+- 이전 사용자 화면의 Console 7건은 메시지 원문이 없어 항목별 원인을 확정할 수 없습니다. 이번 확장 프로그램 없는 격리 프로필에서는 프로젝트 오류가 없었습니다. DevTools GUI 캡처는 생성하지 않았습니다.
+
+## Step 13-C — GitHub 웹 업로드 및 Pages 배포 준비
+
+- 날짜: 2026-12-21
+- 확정 저장소: `https://github.com/inyoung7-lab/ia-codyssey-allinone-test1-11.git`; 기본 브랜치 `main`; 예상 Pages URL `https://inyoung7-lab.github.io/ia-codyssey-allinone-test1-11/`.
+- GitHub 웹에서 해당 저장소를 빈 저장소로 확인했습니다. Git 설정의 작성자는 `inyoung7-lab`, 이메일은 GitHub noreply 주소입니다. 기존 원격은 연결되어 있지 않았습니다.
+- 기존 로컬 스크린샷은 출처와 화면 내용을 이번 제출에서 검증할 수 없어 공개 대상에서 제외합니다. 원본은 로컬 `screenshots/`에 보존합니다. 새로 배포 URL을 검증하고 캡처할 때까지 DOC-04/07/08/09는 대기입니다.
+- GitHub TLS 연결은 기본 Schannel에서 실패했으나, 인증서 검증을 끄지 않고 OpenSSL 백엔드를 명령 단위로 지정한 읽기 전용 원격 조회가 성공해 빈 원격을 확인했습니다. 이 명령은 영구 Git 설정을 변경하지 않았습니다.
+- 기존 프로젝트 소스와 Formspree/GitHub API 기능은 변경하지 않았습니다. 실제 Formspree 요청은 보내지 않았습니다.
+- 최신 체크리스트: 96개 ID, 중복 0, 완료 89, 일부 0, 대기 7 (DEP-01/02, DOC-03/04/07/08/09). 커밋·push·Pages 설정·배포 검증은 결과가 확인된 후에만 완료로 기록합니다.

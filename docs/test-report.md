@@ -1,0 +1,235 @@
+﻿# 테스트 리포트
+
+## 테스트 기준
+
+`PASS`는 해당 테스트에서 확인한 사실에만 적용합니다. 브라우저에서 직접 렌더링/상호작용을 보지 않은 항목은 정적 검사 또는 HTTP 확인으로 제한해 기록합니다.
+
+## Step 02–04 검증 기록 (2026-12-17)
+
+| 테스트 ID/범위 | 절차 | 기대 결과 | 실제 결과 | 판정 |
+|---|---|---|---|---|
+| HTML-01–HTML-15 | HTML 소스에서 시맨틱 요소, 섹션 ID, 앵커 대상, 이미지 alt, label/id 관계, 인라인 코드 검사 | 필수 요소 존재, ID/링크 매칭, 이미지 설명 및 label 연결, 인라인 코드 없음 | header/nav/main/section/article/footer 존재; 19개 ID 중복 0; 앵커 대상 누락 0; 이미지 1개 모두 alt 있음; label 3개 모두 id와 일치; 인라인 style/event 속성 없음 | PASS (정적 검사) |
+| BAS-02–BAS-06 | script/style/favicon 참조 및 파일 존재 검사 | 연결 파일 존재, 스크립트 모두 defer | CSS 1개, JS 4개, favicon 및 프로필 자리표시자 파일이 존재; JS 4개 모두 defer | PASS (정적 검사) |
+| CSS-01–CSS-14 | CSS 소스에서 변수, 테마, 레이아웃, 브레이크포인트, 상호작용 스타일 확인 | 지정한 스타일 규칙 존재 | `:root`, `[data-theme="dark"]`, Flexbox, Grid, auto-fit/minmax, 768px/1024px, hover, transition, box-shadow 확인 | PASS (정적 검사) |
+| CSS-08, 반응형 | 브레이크포인트 코드 구성과 모바일 너비 규칙 검토 | 모바일 우선 구조와 중간/넓은 화면 대응 | 기본 모바일 스타일 뒤 600px, 768px, 1024px 미디어쿼리 확인; 브라우저 폭별 육안 측정은 수행하지 못함 | PARTIAL |
+| BAS-02–BAS-06 | Live Server `127.0.0.1:5500`에 GET 요청 | 각 문서/자산 HTTP 200 | index.html, style.css, main.js, theme.js, projects.js, contact.js, favicon.svg, profile-placeholder.svg 모두 200 | PASS |
+| HTML-07–HTML-12, CSS-01 | 사용자 브라우저 실행 여부 및 페이지 구성 확인 | 구현한 화면을 브라우저에서 확인 | 사용자는 Step 01에서 Chrome 접속을 확인했으나 이번 HTML/CSS 변경 후 시각 재검증은 하지 못함. 자동 UI는 Chrome 창 최소화 상태와 브라우저 호스트 접근 불가로 중단 | PARTIAL |
+| FORM-01, FORM-04, FORM-05 | 폼 필드/메시지 영역 및 제출 설정 점검 | 필드는 존재하고 미구현 전송은 발생하지 않음 | 이름·이메일·메시지 및 label/error 영역 존재; 입력과 submit 비활성; Formspree 호출 없음 | PASS (정적 구조 및 비활성 설정) |
+| API-01, BONUS-01 | 프로젝트 초기 안내 상태 점검 | API 미구현임을 명확히 안내 | 저장소 데이터 없음과 API 연동 예정 상태를 별도 안내; API 미호출, 필터 버튼 비활성 | PASS (범위/상태 안내) |
+| DOC-01–DOC-02 | README 및 설계/평가 문서 확인 | 프로젝트 설명, 기술 및 설계 근거 기록 | README, ui-design, evaluation-guide, evidence-index 갱신 | PASS |
+| DOC-07–DOC-09, QA-01 | 캡처 및 최신 Chrome 폭별 동작 확인 | 실제 화면 증빙 | 캡처는 별도 관리 예정으로 미제공; 브라우저 폭별 및 Console 점검은 미실행 | 미실행 |
+
+## HTTP 상태 상세
+
+| 경로 | 상태 | Content-Type |
+|---|---:|---|
+| `/index.html` | 200 | `text/html; charset=UTF-8` |
+| `/css/style.css` | 200 | `text/css; charset=UTF-8` |
+| `/js/main.js` | 200 | `application/javascript; charset=UTF-8` |
+| `/js/theme.js` | 200 | `application/javascript; charset=UTF-8` |
+| `/js/projects.js` | 200 | `application/javascript; charset=UTF-8` |
+| `/js/contact.js` | 200 | `application/javascript; charset=UTF-8` |
+| `/images/favicon.svg` | 200 | `image/svg+xml` |
+| `/images/profile-placeholder.svg` | 200 | `image/svg+xml` |
+
+## 요구사항 ID 점검
+
+- 총 96개 ID, 고유 ID 96개, 중복 0개
+- 이번 단계 구현 ID: BAS-01–BAS-06, HTML-01–HTML-15, CSS-01–CSS-14, INT-02, FORM-01, DOC-01–DOC-02
+- FORM-04는 오류 메시지 표시 영역만 준비되어 부분 구현이며, JavaScript 검증은 후속 단계
+- 기타 동작 요구사항과 배포/캡처 요구사항은 후속 단계 대기
+
+## 남은 검증
+
+- Chrome에서 새 HTML/CSS를 시각적으로 확인
+- 375px, 768px, 1024px, 1440px 뷰포트에서 실제 가로 넘침 및 배치 확인
+- 스크린샷 3종 확보 후 증빙 색인 갱신
+- 기존 Console 오류 7개의 원인 분류는 Step 11로 이관되어 현재 미확인
+
+## Step 05~07 구현 및 검증 (2026-12-17)
+
+| 테스트 ID/범위 | 확인 방법 | 실제 결과 | 판정 |
+|---|---|---|---|
+| JS-01–JS-05, JS-07–JS-10, JS-12, JS-14–JS-15, JS-17, JS-20 | JavaScript 소스 검사 | `const/let`, addEventListener, querySelector/querySelectorAll, textContent, classList add/remove/toggle, click/scroll, preventDefault, 화살표 함수, 구조 분해, forEach 확인 | PASS (정적 검사) |
+| INT-01, INT-03–INT-08, STATE-01–STATE-02, BONUS-02, BONUS-04 | 구현 코드/옵션 검사 | 메뉴/ARIA, scroll 임계값 60/300, Top 버튼, theme 저장 키와 시스템 감지, IntersectionObserver threshold 0.2, reduced-motion 분기, typing textContent/setTimeout 코드 존재 | PARTIAL (실제 상호작용 미검증) |
+| JS-11, JS-13, JS-16, JS-18–JS-19 | 구현 범위 확인 | submit/input 처리, 템플릿 리터럴, map/filter는 이번 단계 범위가 아니어서 구현하지 않음 | 미실행/후속 단계 |
+| JavaScript 문법 | `node --check js/main.js`, `node --check js/theme.js` (Node v24.14.1) | 두 명령 모두 진단 없이 종료 | PASS |
+| BAS-02–BAS-03 | Live Server GET 요청 | index.html, CSS, 4개 JS, favicon, profile-placeholder.svg 각 200 | PASS |
+| INT-01 | 모바일 메뉴 UI/키보드 수동 시나리오 | Chrome 창이 최소화 상태로 감지되어 자동 UI 입력을 진행하지 못함 | 미검증 |
+| INT-02–INT-04 | 앵커와 59/60px, 299/300px 경계 상호작용 | 소스 기준/초기화 구현은 확인, 브라우저 scrollY 변화는 확인하지 못함 | 미검증 |
+| INT-05–INT-06, BONUS-04 | light/dark 전환, localStorage, OS 테마 변경 | 분기 및 예외 처리를 정적으로 확인, 새로고침/시스템 변경은 실제 브라우저 미검증 | 미검증 |
+| INT-07–INT-08, BONUS-02 | observer/typing 및 reduced-motion 동작 | 옵션과 fallback 코드 정적 확인; 화면 등장/타이핑 완주를 실제 확인하지 못함 | 미검증 |
+| QA-01 | 375/768/1024/1280/1440 폭 및 Console 확인 | 사용자 제공 이전 확인: 1280×720 desktop, 768×1024 tablet, 375×812 mobile에서 주 레이아웃 정상 및 favicon 표시. 변경 후 폭별/overflow/Console 재확인은 미실행 | PARTIAL |
+
+## 리소스 응답 상태
+
+| 경로 | 응답 |
+|---|---:|
+| `/index.html` | 200 |
+| `/css/style.css` | 200 |
+| `/js/main.js` | 200 |
+| `/js/theme.js` | 200 |
+| `/js/projects.js` | 200 |
+| `/js/contact.js` | 200 |
+| `/images/favicon.svg` | 200 |
+| `/images/profile-placeholder.svg` | 200 |
+
+## 요구사항 상태
+
+- 총 96개 ID, 중복 없음
+- 현재 분포와 구현 ID는 `requirements-checklist.md`의 상태 요약 참조
+- 브라우저에서 실제 확인하지 않은 기능은 PASS로 기록하지 않음
+
+요구사항 체크리스트 상태 분포: 완료 54, 일부 13, 진행 중 0, 대기 29 (총 96개 ID).
+
+## Step 08~10 구현/검증 — Step 10-B 구현 전 기록 (2026-12-17)
+
+| 테스트 ID/범위 | 절차 | 실제 결과 | 판정 |
+|---|---|---|---|
+| FORM-02~FORM-05 | Chrome에서 빈 제출, 잘못된 이메일, 수정 후 입력 상태, 유효값 제출 수행 | 빈 항목 각각의 안내 및 첫 오류 포커스, 이메일 형식 안내, 수정 시 오류 제거, 유효값에서 검증 완료/미전송 안내 확인 | PASS (실제 브라우저) |
+| FORM-06, BONUS-03 | 유효값 제출 후 외부 전송 여부 점검 | 엔드포인트가 빈 값이며 `fetch` 미호출. UI도 이메일 미전송을 명시함. 실제 수신 성공은 미검증 | PARTIAL (전송 엔드포인트 미설정) |
+| API-01~API-04 | Chrome에서 실제 `inyoung7-lab` 저장소 응답 로드 확인 | 공개 저장소 5개가 실제 카드로 렌더링됨. PowerShell API 요청은 TLS 수신 오류였으나 실제 Chrome 요청은 성공 | PASS (실제 브라우저) |
+| API-03, API-05~API-09 | 임시 mock 기반 테스트: loading, empty, 403/404/429, 잘못된 JSON/형식, 네트워크 오류, 재시도, 특수문자 및 위험 URL | 상태 문구와 재시도, 카드 데이터 이스케이프 및 잘못된 URL 링크 배제 동작 확인 | PASS (mock 테스트; 실제 서버 장애 응답 아님) |
+| BONUS-01 | 실제 저장소 목록에서 Python 필터 선택 및 All 복원 확인 | Python 3개 카드 표시; All 복원 확인. mock에서 필터 변경 시 API 재호출이 없음을 검사 | PASS (실제 브라우저 및 mock) |
+| JS-01~JS-20, 상태 흐름 | 네 JS 파일 `node --check` 및 소스/상태 mock 검사 | 문법 오류 없음; DOM 상태 변경과 상호작용 핸들러 확인 | PASS (정적/모의 검증) |
+| BAS-02~BAS-06 | Live Server GET 요청 8개 | HTML, CSS, 4개 JS, favicon SVG, 프로필 SVG 모두 HTTP 200 | PASS |
+| INT-01~INT-03, INT-05~INT-08, BONUS-02 | Step05~07의 사용자 직접 브라우저 확인 기록 및 코드 검토 | 사용자는 메뉴, 스크롤 Top, 테마 저장/복원, 타이핑, 등장 애니메이션을 확인했다고 보고함. 60px 경계, 시스템 테마 변경, reduced-motion, 경계값 테스트는 미확인 | PARTIAL (세부 기준별 제한) |
+| QA-01, DOC-07~DOC-09 | Console, 화면 크기별 넘침 및 제출용 캡처 확인 | 프로젝트 재현 오류와 기존 Console 3건 원인 미분류. 스크린샷은 별도 관리 예정이며 로컬 파일 여부는 미확인 | 미실행/PARTIAL |
+
+### Step 08~10 검증 범위 구분
+
+- 실제 브라우저에서 확인: Chrome의 GitHub 실제 응답(5개), Python 필터 결과(3개), 문의 폼 오류/유효값 안내.
+- 임시 mock으로 확인: GitHub 403/404/429, 네트워크/응답 오류, 빈 결과, 재시도, XSS/URL 방어, 필터 재호출 여부, endpoint 미설정 시 fetch 미호출.
+- 로컬 HTTP: `127.0.0.1:5500`; `/index.html`, `/css/style.css`, `/js/main.js`, `/js/theme.js`, `/js/projects.js`, `/js/contact.js`, `/images/favicon.svg`, `/images/profile-placeholder.svg` 모두 200.
+- JavaScript 구문: `node --check` 네 파일 모두 오류 없이 종료.
+- Formspree endpoint는 비어 있어 실제 이메일은 전송하지 않았습니다. 성공 수신/실패 응답은 검증하지 않았습니다.
+- 요구사항 ID는 96개이며 고유 ID와 중복 여부를 정적 검사로 다시 확인할 예정입니다.
+
+## Step 08~10 구현 당시 집계 (Step 10-B 이전)
+
+- ID 96개, 고유 ID 96개, 중복 0개.
+- 완료 83, 일부 5, 진행 중 0, 대기 8.
+- 이 집계는 당시 구현 범위의 기록입니다. 최신 QA 집계는 아래 Step 11 절을 참조합니다.
+
+
+## Step 10-B Formspree 구현/모의 검증 — 사용자 실전송 전 (2026-12-17)
+
+| 테스트 | 검증 절차 | 결과 | 판정 |
+|---|---|---|---|
+| 필수값/이메일 형식 | 빈 폼과 잘못된 이메일을 submit 이벤트로 제출 | field error/ARIA 상태가 갱신되고 fetch 호출 0회 | PASS (mock DOM) |
+| 정상 POST 요청 | 유효 입력으로 요청 인자/폼 데이터 검사 | endpoint 일치, method POST, Accept JSON, FormData의 name/email/message 확인 | PASS (fetch mock, 실제 endpoint 미호출) |
+| 전송 중/중복 제출 | 지연 fetch 상태에서 버튼과 submit을 재검사 | 버튼 disabled 및 “전송 중…” 표시, 두 번째 이벤트는 fetch 추가 호출 안 함 | PASS (fetch mock) |
+| 성공 응답 | mock HTTP 성공 반환 | 성공 메시지 표시, 입력 reset, 버튼 활성/“문의 보내기” 복원 | PASS (fetch mock) |
+| HTTP 오류/네트워크 오류 | mock HTTP 503 및 fetch reject 반환 | 오류 메시지, 기존 입력 보존, 버튼 복구; 다시 제출 시 성공 가능 | PASS (fetch mock) |
+| 실제 수신 | 사용자 수동 테스트 대기 | 실제 endpoint를 호출하지 않았고 받은 편지함을 확인하지 않음 | 미실행 (PASS 처리 금지) |
+| 구문/HTTP | 네 JavaScript 파일 `node --check`, Live Server GET | 전 파일 구문 검사 통과; HTML/CSS/4 JS/favicon/profile SVG 각 HTTP 200 | PASS |
+| 회귀 범위 | 다른 JS/CSS/HTML 기능 변경 여부 확인 | 프로젝트 API/필터, 메뉴, 테마, 스크롤 코드는 변경하지 않음; 기존 실브라우저 검증 기록 유지 | PARTIAL (현재 전체 회귀 시나리오 재수행 안 함) |
+
+이전 mock 테스트 당시 실제 발송/수신은 미검증이었으며, 후속 수동 검증 결과는 최신 기록에 별도로 적었습니다. 화면 성공 응답은 Formspree HTTP 응답 성공을 뜻하며 실제 메일함 수신과 별도로 취급합니다.
+
+
+## Step 10-B 실제 사용자 수동 검증 (2026-12-17)
+
+- 사용자가 웹사이트 문의 폼에서 1회 제출했고, 화면에 문의 전송 성공 메시지가 표시되는 것을 확인했습니다.
+- Formspree Submissions에서 실제 제출 데이터 수신을 확인했습니다. 최초 Spam 분류 후 정상 Inbox 등록도 확인했습니다.
+- Gmail에서 Formspree가 발송한 문의 이메일 수신을 확인했습니다.
+- 이름, 이메일, 메시지 3개 항목이 모두 정상적으로 전달됐습니다. 공개 문서에는 이메일 주소와 제출 본문을 기록하지 않았습니다.
+- 실제 수동 전송/수신 확인: PASS. 이전 mock 결과와 별개인 사용자 보고 검증이며, 이 작업 중 추가 전송은 하지 않았습니다.
+- 첨부 증빙은 사용자가 별도 관리합니다. 로컬 스크린샷 파일의 존재를 확인하거나 가정하지 않았습니다.
+
+## 최신 Step 10-B 판정 및 잔여 항목
+
+- Step 10-B: PASS (실제 제출 기록과 Gmail 수신, 2026-12-17).
+- 체크리스트 총 96개: 완료 85, 일부 3, 대기 8, 중복 ID 0.
+- 일부: INT-04(60px 경계 동작), INT-08(0.2 임계값 런타임 동작), BONUS-04(시스템 테마 전환).
+- 대기: DEP-01/02(배포 및 배포 검증), DOC-03/04/07/08/09(배포 URL과 제출 스크린샷), QA-01(최신 Chrome 전체 확인).
+- Step 11 전 확인: 잔여 세 가지 인터랙션 검증 여부 결정, 배포 URL/스크린샷 자료 준비, 공개 README에서 개인정보가 마스킹됐는지 재검토. GitHub push와 Pages 배포는 승인 전 진행하지 않습니다.
+
+
+## Step 11 전체 QA (2026-12-17)
+
+| 범위 | 검증 및 결과 | 판정 |
+|---|---|---|
+| HTML 구조/참조 | Python 표준 HTML parser로 검사: 태그 스택 불일치 0, ID 26개/중복 0, 내부 anchor 누락 0, 이미지 alt 누락 0, label target 누락 0, aria-describedby 참조 누락 0. Projects 영역의 짝이 맞지 않던 닫는 `div` 1개를 제거하고 재검사 통과 | PASS (정적) |
+| 접근성 소스 | form label/id, aria-invalid/aria-describedby, status live region, skip link, focus-visible 선택자, 이미지 alt 확인. 실제 키보드 화면 탐색은 브라우저 미검증 | PARTIAL |
+| 색상 대비 | 토큰 조합 계산에서 밝은 secondary의 muted 배경 대비 4.95:1, 밝은 강조 텍스트의 accent 배경 대비 5.49:1, 다크 강조 텍스트의 dark accent 대비 7.40:1. 폼 테두리 대비 3.09:1(밝은 muted), 3.35:1(어두운 surface); focus 표시 6.70:1(밝음), 8.84:1(어두움). 전체 렌더된 화면의 시각 확인은 미완료 | PASS (선정한 토큰 조합 계산) / PARTIAL (실화면) |
+| 색상 수정 | 기존 파란 텍스트는 밝은 accent 배경에서 4.24:1, 다크 accent에서 2.58:1이었습니다. 별도 테마별 강조 텍스트/hover/focus 변수와 입력 테두리 변수를 추가해 수정 | PASS (계산 재검증) |
+| JavaScript 문법/금지 코드 | `node --check` 네 파일 통과; `var`, 인라인 이벤트/스타일, 외부 프레임워크 검색 결과 없음 | PASS (정적) |
+| 메뉴/스크롤/테마/애니메이션 | mock에서 초기 메뉴, toggle, Escape 및 focus 복귀, 링크 이동과 닫힘, desktop breakpoint reset, 59/60px 및 299/300px 경계, top 이동, observer threshold 0.2와 unobserve, reduced-motion 및 Observer 미지원 fallback, 시스템 테마 변경/저장 우선권/storage 실패를 확인 | PASS (mock만; 실브라우저는 미확인) |
+| GitHub API/필터 및 문의 폼 | 이전 Step 09/10-B mock 결과와 사용자의 실제 Formspree 단일 전송/수신 PASS 기록을 유지. Step 11에서는 API 오류 반복 요청이나 실제 문의 재전송을 하지 않음 | PASS (기존 증빙 범위) |
+| HTTP/자산 | Live Server에서 HTML, CSS, 4 JS, favicon 및 프로필 SVG 8개 모두 200 | PASS |
+| Chrome Console/화면 크기 | Windows Chrome 창 캡처가 실패해 Console 세부 내용, 확장 프로그램과 프로젝트 오류의 구분, 375×812/768×1024/1024×768/1440×900의 overflow·잘림·겹침을 확인하지 못함 | 미검증 |
+| 기존 debug.log | Crashpad의 `CreateFile: 액세스가 거부되었습니다 (0x5)` 1건. DevTools Console 기록이 아니므로 기존 Console 문제와의 연관성은 확인할 수 없음 | 참고 기록만 |
+
+### 브라우저 검증 접근 제한
+
+Windows 컴퓨터 사용 도구에서 Chrome 대상 창이 최소화 상태로 표시됐고, 창 활성화 후에도 accessibility/screenshot 상태 캡처가 실패했습니다. 대체 도구로 반복 시도하지 않았으며 실제 화면 확인을 PASS 처리하지 않았습니다. Formspree 실제 전송도 재실행하지 않았습니다.
+
+### 체크리스트 현황 및 남은 항목
+
+- 96개 고유 ID, 중복 0개: 완료 85, 일부 3, 대기 8.
+- 일부: INT-04(실제 59/60px 화면 경계), INT-08(실제 observer 관찰), BONUS-04(실제 OS 테마 변경 및 화면).
+- 대기: DEP-01, DEP-02, DOC-03, DOC-04, DOC-07, DOC-08, DOC-09, QA-01.
+- Step 11 판정: PARTIAL. 정적 검사와 mock 검증, 명확한 HTML/대비 오류 수정을 완료했지만 Chrome Console 및 요청한 네 viewport를 실제로 검증하지 못했습니다.
+- Step 11 이후 사용자 확인: 로컬 Chrome에서 Console/Network, 네 viewport, dark/light 가독성, 키보드 menu/scroll/theme/reduced-motion을 확인하고 아래 증빙 색인의 파일을 별도 확보해야 합니다.
+- push, Pages 배포, Step 12는 수행하지 않았습니다.
+
+
+
+
+## Step 11-B — Playwright 기반 Chrome QA 최종 기록 (2026-12-17)
+
+### 환경 및 실제 요청
+
+- 브라우저: 설치된 Google Chrome 158.0.8127.108 headless와 `%TEMP%`의 Playwright. 프로젝트 의존성/실행 파일은 변경하지 않았습니다. Playwright 전용 Chromium 설치는 `%LOCALAPPDATA%\ms-playwright` 디렉터리 생성 권한(EPERM)으로 실패했지만 설치된 Chrome executable을 사용해 완료했습니다.
+- 서버: `http://127.0.0.1:5500/index.html`; Live Server 주입 livereload 코드와 HTTP 200을 확인했습니다.
+- 실제 GitHub API: 실제 API 응답으로 공개 저장소 5개와 HTTPS 저장소 링크를 확인했습니다. 테스트 페이지 reload에서 성공 요청이 반복됐으며, 필터 조작은 API 추가 요청을 만들지 않았습니다. Python 3/JavaScript 1/HTML 1/All 5 필터 결과.
+- 실제 페이지 로드: Console error/warning, uncaught page error, failed request 각 0건. HTML, CSS, 4 JS, favicon.svg, profile-placeholder.svg는 각각 HTTP 200이었습니다.
+- Formspree mock HTTP 503은 의도적으로 가로챈 실패 시나리오이며, 이때 발생한 resource Console error 및 HTTP 503은 프로젝트 정상 페이지 오류와 구분했습니다. 실제 Formspree 전송은 0회.
+- 과거 사용자 화면 Console 7건은 원문 미제공으로 과거 개별 원인을 확정하지 못했습니다. 이번 격리 브라우저에는 확장 프로그램이 없어 확장 요청이 섞이지 않았습니다. `debug.log`의 Crashpad 액세스 거부는 DevTools Console 기록이 아닙니다.
+
+### 브라우저 시나리오
+
+| 범위 | 관찰 결과 | 판정 |
+|---|---|---|
+| viewport | 375×812, 768×1024, 1024×768, 1280×720, 1440×900; document/body width가 viewport와 일치하고 overflow 없음. 주요 섹션 및 폼/card 배치 측정, 전체 페이지 screenshot 확인 | PASS |
+| 메뉴 및 키보드 | 초기 닫힘, 열림, Escape와 포커스 복귀, 메뉴 링크 이동 및 닫힘, 768px reset | PASS |
+| scroll UI | 59/60px 헤더 전후 상태, 299/300px Top 버튼 전후 상태, Top 클릭 후 최상단 | PASS |
+| 애니메이션 | Observer 표시, Hero 타이핑 완료, reduced-motion에서 콘텐츠 fallback | PASS |
+| 테마 | dark/light, localStorage 저장/복원, color-scheme 변경 반영, 사용자 선택 우선, storage 쓰기 차단 fallback | PASS |
+| fallback | JavaScript 비활성 및 IntersectionObserver 미지원에서도 주요 콘텐츠 표시 | PASS |
+| GitHub API/필터 | 실제 API 5개, 언어별 3/1/1/All 5, 재요청 없음 | PASS |
+| GitHub 실패 | mock 403/재시도/빈 상태/escaping/위험 링크 차단 | PASS (mock) |
+| 문의 폼 | 필수값 및 이메일 검증, 버튼 잠금/중복 차단, 성공 mock 초기화, HTTP 실패 mock 입력 보존 및 재시도 | PASS (mock) |
+| Console/Network/자산 | 실제 페이지 error/warning/pageerror/failed request 0, 정적 파일 8개 HTTP 200 | PASS |
+
+첫 scroll 검사에서는 CSS smooth-scroll이 시험 위치를 애니메이션해 60/300 값을 읽기 전에 DOM 상태를 측정하는 경쟁이 있었습니다. reduced-motion/정확한 scroll 위치와 이벤트 처리를 적용해 네 경계값을 다시 확인했고 모두 통과했습니다. 제품 코드는 수정하지 않았습니다.
+
+### 증빙 및 최종 상태
+
+- `screenshots/step11b-01`~`16` 파일 중 전체 페이지, 메뉴, 실 API 및 Python 필터 화면은 브라우저 실캡처입니다. 라벨에 `mock`이 든 파일은 API/Formspree mock 상태의 화면이며 실제 서버 오류·전송 증빙이 아닙니다. DevTools GUI 자체 화면 캡처는 없습니다.
+- 전체 체크리스트 96 ID: 완료 93, 일부 0, 대기 3, 중복 0. 대기는 DEP-01, DEP-02, DOC-03입니다.
+
+## Step 12 — 콘텐츠 업데이트 및 Playwright 회귀 QA (2026-12-17)
+
+### 환경과 결과
+
+- Live Server: `http://127.0.0.1:5500/index.html`; 브라우저: 설치 Chrome 158.0.8127.108 + 프로젝트 외부 임시 Playwright. 테스트 도구는 사이트 의존성에 추가하지 않았습니다.
+- 375×812, 768×1024, 1024×768, 1280×720, 1440×900에서 document/body 폭이 viewport와 일치했고 가로 overflow가 없었습니다. 주요 섹션과 프로필 alt를 확인했습니다.
+- 실제 공개 GitHub API에서 저장소 5개가 표시됐습니다. 필터 결과 All 5, Python 3, JavaScript 1, HTML 1. 해당 테스트 페이지에서 필터 변경 전후 요청 수는 1→1이었습니다. fixture 캡처와 실 API 캡처는 증빙 색인에서 구분했습니다.
+- 모바일 메뉴 초기 닫힘/열림, Escape 및 포커스 복귀, 앵커 클릭 닫힘, 768px breakpoint 초기화 PASS. 59/60px 헤더 및 299/300px Top 경계, 최상단 이동 targeted rerun PASS. 최초 결합 테스트의 위치 0 측정은 smooth-scroll 타이밍 경쟁이었고 위치를 명시한 재검사에서 통과했습니다.
+- 테마 전환, localStorage 저장/복원, 시스템 color-scheme emulation, 사용자 설정 우선, 저장 실패 fallback PASS. Observer reveal, typing 완료, reduced-motion 및 미지원 fallback PASS.
+- GitHub API 403/재시도/빈 상태/XSS/잘못된 URL 및 폼 필수값/이메일/중복 제출/성공·실패/입력 보존은 interception/mock으로 PASS. Formspree 실제 요청 0회. 실제 제출/수신은 2026-12-17 사용자 검증 기록을 유지합니다.
+- 실브라우저 페이지 로드에서 Console error/warning/pageerror, failed request, HTTP error 0건. Live Server의 HTML, CSS, 4개 JS, favicon SVG, profile placeholder SVG는 HTTP 200. 네 JS 파일 `node --check` 통과.
+- Windows OS 테마를 실제 바꾸거나 물리 키보드 접근성 검사를 수행하지 않았습니다. 시스템 테마는 Playwright media emulation으로 확인했습니다. GitHub Pages 배포 및 URL 검증은 미진행입니다.
+
+### 증빙 출처와 상태
+
+- `step12-01`~`05`: Chrome viewport 전체 페이지; 프로젝트 카드는 API fixture mock.
+- `step12-06`~`07`: GitHub 공개 API 실제 응답과 실제 Python 필터.
+- `step12-08`: 다크 테마, API fixture mock. `step12-09`: 모바일 메뉴 열림, API route mock.
+- `step12-10`~`13`: Hero/About 콘텐츠 화면 캡처. About 캡처에는 프로젝트 카드 API 내용이 포함되지 않습니다.
+- Formspree mock은 실제 이메일 전송 증빙이 아니며 Step 12 중 실제 전송은 0회입니다.
+
+Step 12 회귀 판정: PASS. 체크리스트는 96개 고유 ID, 완료 93, 일부 0, 대기 3 (DEP-01, DEP-02, DOC-03)입니다.
+- Step 11-B 판정: PASS (로컬 Live Server/설치 Chrome 158 기준). GitHub Pages/배포 URL 미검증은 본 QA 범위 밖입니다.
