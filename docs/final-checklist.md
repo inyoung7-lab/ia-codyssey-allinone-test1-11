@@ -26,6 +26,6 @@
 - Pages: https://inyoung7-lab.github.io/ia-codyssey-allinone-test1-11/
 - 공식 제출 5개: 위 저장소 URL, Pages URL, 데스크톱/모바일/다크 스크린샷. PNG 세 개는 [screenshots](../screenshots/)와 제출 폴더에 준비했습니다.
 - 최신 Step 14-B 캡처 9개는 새로 검증했고, 이전 Step 13 캡처 9개는 `screenshots/archive/step13/`로 옮겨 보존했습니다. 기존 29개 미검증 캡처는 삭제하지 않았고 제출 자료에서 제외했습니다.
-- 제출 폴더: `Desktop/ia-codyssey-allinone-test1-11-submission`; 최종 문서 복사 후 ZIP 내부 파일/해시를 대조합니다.
+- 제출 폴더: `Desktop/ia-codyssey-allinone-test1-11-submission`; ZIP에 8개 제출 파일이 있으며 각 항목의 SHA-256을 실제 폴더 파일과 대조해 일치 확인했습니다.
 - GitHub Pages README 및 이미지 상대 링크를 공개 URL에서 확인했습니다. 공개 URL 최신 배포와 로컬/원격 commit 일치는 테스트 리포트에 기록합니다.
 - Codyssey 플랫폼에는 제출하지 않았습니다. Step 15 승인 전 대기합니다.

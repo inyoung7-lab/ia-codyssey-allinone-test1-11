@@ -122,3 +122,4 @@
 - 커밋 `b481e97 fix: align profile placement with mission requirements`를 `main`에 push했고 최신 Pages의 변경된 DOM을 확인했습니다. 최종 문서와 최신 캡처도 별도 commit으로 같은 `main`에 push하고 원격/로컬 HEAD 및 Pages 링크를 확인했습니다.
 - 변경 전 Step 13 캡처 9개를 `screenshots/archive/step13/`으로 옮겨 보존했습니다. 최신 배포에서 캡처 9개를 새로 생성하고 README 대표 3개를 교체했습니다. 기존 미검증 캡처 29개는 유지하고 공개하지 않았습니다.
 - GitHub API를 포함한 브라우저 재검증에서는 error/warning/page error/failed request가 없었습니다. Formspree 실제 POST는 0회였습니다.
+- 제출 폴더와 ZIP을 Step 14-B 최신 배포 캡처/문서로 갱신했습니다. ZIP 8개 파일을 읽고 SHA-256을 제출 폴더 원본과 대조해 모두 일치했습니다.
