@@ -16,7 +16,7 @@
 | HTML-05 | 시맨틱 `article` 사용 | `index.html` | DOM 요소 확인 | 완료 (Step 02~04 구현) |
 | HTML-06 | 시맨틱 `footer` 사용 | `index.html` | DOM 요소 확인 | 완료 (Step 02~04 구현) |
 | HTML-07 | Hero 섹션 구현 | `index.html` | 브라우저에서 콘텐츠 확인 | 완료 (Step 02~04 구현) |
-| HTML-08 | About 섹션 구현 | `index.html` | 브라우저에서 콘텐츠 확인 | 완료 (Step 02~04 구현) |
+| HTML-08 | About 섹션에 자기소개와 프로필 placeholder 구현 | `index.html`, `css/style.css` | About DOM/이미지 로드·alt, 5 viewport 레이아웃 확인 | 완료 (Step 14-B 공개 배포본에서 이미지/소개 배치 및 반응형 확인) |
 | HTML-09 | Skills 섹션 구현 | `index.html` | 브라우저에서 콘텐츠 확인 | 완료 (Step 02~04 구현) |
 | HTML-10 | Projects 섹션 구현 | `index.html` | 브라우저에서 콘텐츠 확인 | 완료 (Step 02~04 구현) |
 | HTML-11 | Contact 섹션 구현 | `index.html` | 브라우저에서 콘텐츠 확인 | 완료 (Step 02~04 구현) |
@@ -108,6 +108,13 @@
 - 프로필은 기존 placeholder이며 실제 사진은 제공되지 않았습니다. Projects 카드는 GitHub API 응답만 사용합니다.
 - Step 13-C 최종: ID 96개, 중복 0. 배포 URL, 전체 기능, README URL 및 새 검증 캡처를 확인해 완료 96, 일부 0, 대기 0입니다.
 - 실제 브라우저, mock, 정적 및 HTTP 결과는 `test-report.md`의 Step 12 기록을 참조하세요.
+
+## Step 14-B 원문 배치 및 공개 회귀 확인
+
+- HTML-08/14: 단일 `images/profile-placeholder.svg`를 About 자기소개 옆으로 이동했습니다. alt를 유지했고 Hero에는 이미지 중복이 없습니다.
+- 375×812, 768×1024, 1024×768, 1280×720, 1440×900에서 이미지 로드와 좌우/세로 배치, overflow/겹침을 검증했습니다.
+- 공개 Pages 반영 후 상세 브라우저 결과는 `test-report.md`의 Step 14-B 기록에 기재합니다.
+- 기존 체크리스트는 96개 고유 ID 그대로입니다. Step 13-C 완료 96/96을 유지하고 Step 14-B 변경과 직접 관련된 항목도 재검증했습니다.
 
 
 

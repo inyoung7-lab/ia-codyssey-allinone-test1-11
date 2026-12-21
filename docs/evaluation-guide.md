@@ -25,6 +25,25 @@
 
 `textContent`는 문자열을 텍스트로 넣으므로 `<script>` 같은 문자열을 실행하지 않습니다. 사용자/외부 입력을 단순 메시지로 보여줄 때 우선 사용합니다. `innerHTML`은 문자열을 HTML로 해석해 DOM을 만들기 때문에 GitHub 카드 구성처럼 마크업이 필요한 경우에만 쓰고, 외부 문자열은 전부 이스케이프한 후 삽입합니다. API 오류와 폼 안내 문구는 `textContent`로 처리합니다.
 
+### 원문 평가 목표별 안내
+
+| 평가 목표 | 설명할 코드 위치 | 시연 순서 |
+|---|---|---|
+| 시맨틱 페이지/개인 소개 | `index.html:18-205`, `.about-layout` in `css/style.css` | Home → About → Skills → Projects → Contact로 이동하고 About의 프로필 placeholder와 자기소개를 함께 보여줍니다. |
+| 반응형 디자인 | `css/style.css`의 기본 mobile 규칙과 600/768/1024px media query | 모바일 375px에서 메뉴 열기/Escape 닫기를 보이고 데스크톱 폭으로 바꿔 메뉴가 사라지는 것을 보여줍니다. |
+| DOM 상호작용 | `js/main.js:9-109` | 메뉴, 내부 링크, 60px header, 300px top 버튼, reveal 동작을 시연합니다. |
+| 폼 검증 및 상태 | `js/contact.js:28-160`, `index.html:168-185` | 빈 폼 제출, 오류가 있는 이메일 수정, 네트워크 실패 후 값 보존을 보여줍니다. 실제 전송을 시연할 때만 사용자가 직접 메일을 제출합니다. |
+| API 통합 및 안전한 렌더링 | `js/projects.js:22-233` | 실제 저장소 카드와 언어 필터를 보여주고, 코드를 통해 escape/URL allowlist, loading/error/empty/retry 경로를 설명합니다. |
+| 최신 JS/접근성/테마 | `js/theme.js:4-47`, `js/projects.js:44-143`, `index.html:16-36` | 시스템 테마 emulation과 사용자 선택 우선, ARIA 상태, map/filter/template literal/destructuring을 설명합니다. |
+
+원문 기준과 기존 ID 간 상세 연결, 직접 재검증 여부는 [원문 요구사항 추적표](original-requirements-traceability.md) 및 [보너스 검증](bonus-verification.md)을 참조하세요.
+
+### Step 14-B 프로필 배치 변경
+
+- `index.html`의 한 개 `images/profile-placeholder.svg`를 About의 `.about-intro` 안으로 옮기고 의미 있는 alt를 유지했습니다. Hero에는 이미지를 중복 배치하지 않고 타이핑/CTA와 CSS 원형 장식을 남겼습니다.
+- CSS mobile-first 규칙은 모바일에서 이미지 후 소개를 세로로 배치하고, 768px 이상에서 이미지와 소개를 좌우로, 1024px 이상에서 About 요약 카드와 함께 배치합니다.
+- 최신 배포본에서 5개 화면 크기, 이미지 다운로드, overflow, 겹침, 테마 및 주요 동작을 재검증했습니다. 상세 기록은 `test-report.md` Step 14-B를 참조하세요.
+
 ### 이벤트 → 상태 변경 → 렌더링
 
 - 폼: 입력/제출 이벤트 → 필드 검증 결과와 제출 상태 → 오류 메시지/ARIA/버튼/성공 또는 미전송 안내 갱신

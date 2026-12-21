@@ -112,3 +112,13 @@
 - GitHub Pages를 `main / (root)`로 활성화했고 이후 URL에서 HTTP 200을 확인했습니다. Chrome/Playwright 배포 회귀 30/30 PASS, 5개 viewport overflow 없음, 실제 API 6개 저장소/필터와 Formspree mock 성공·실패를 확인했습니다. 실제 Formspree 요청은 0회입니다.
 - 새로 검증한 배포 캡처 9개를 로컬 생성·육안 검토하고 README와 증빙 색인에 연결했습니다. 기존 출처 미검증 캡처는 로컬에 보존하고 공개 커밋에서 제외했습니다.
 - 커밋 `08eadad`를 생성하고 확정 원격 `main`으로 push했습니다. 원격 주소 및 작성자 noreply 이메일을 확인했습니다. 최종 요구사항 96개: 완료 96, 일부 0, 대기 0, 중복 0.
+
+## Step 14-B — About 프로필 이미지 배치 및 최종 공개 검증 (2026-12-21)
+
+- 수정 전 상태를 확인했습니다: `main`, HEAD `4109dd5`, staged 파일 0개. Step 14에서 작성한 로컬 문서 변경은 덮어쓰지 않고 보존했습니다. commit 작성자는 GitHub `noreply` 주소를 사용합니다.
+- 기존 `images/profile-placeholder.svg` 한 개를 Hero에서 About 소개의 왼쪽으로 이동하고 alt를 유지했습니다. Hero의 인사말/타이핑/CTA와 CSS 원형 장식은 남겼고 실제 인물 이미지는 만들거나 검색하지 않았습니다.
+- CSS mobile-first 레이아웃을 조정했습니다. 375px에서는 이미지 다음 소개를 세로 배치하고, 768px 이상에서는 이미지/소개를 좌우로, 1024px 이상에서는 요약 카드도 옆에 둡니다.
+- 로컬 Chrome 158 + Playwright 및 공개 Pages에서 375×812, 768×1024, 1024×768, 1280×720, 1440×900을 확인했습니다. 이미지 1개/로드/alt, overflow/겹침 없음, Hero/메뉴/스크롤/테마/API/Formspree mock 검증은 `test-report.md`에 기록했습니다.
+- 커밋 `b481e97 fix: align profile placement with mission requirements`를 `main`에 push했고 최신 Pages의 변경된 DOM을 확인했습니다. 최종 문서와 최신 캡처도 별도 commit으로 같은 `main`에 push하고 원격/로컬 HEAD 및 Pages 링크를 확인했습니다.
+- 변경 전 Step 13 캡처 9개를 `screenshots/archive/step13/`으로 옮겨 보존했습니다. 최신 배포에서 캡처 9개를 새로 생성하고 README 대표 3개를 교체했습니다. 기존 미검증 캡처 29개는 유지하고 공개하지 않았습니다.
+- GitHub API를 포함한 브라우저 재검증에서는 error/warning/page error/failed request가 없었습니다. Formspree 실제 POST는 0회였습니다.

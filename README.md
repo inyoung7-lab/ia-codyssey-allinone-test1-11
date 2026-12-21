@@ -21,6 +21,7 @@ Visual Studio Code에서 프로젝트 폴더를 열고 Live Server 확장으로 
 - 테마 우선순위: 유효한 사용자 저장값 → 시스템 `prefers-color-scheme` → 기본 light
 - `prefers-reduced-motion` 설정에서는 부드러운 스크롤, 등장/타이핑 애니메이션을 생략합니다.
 - GitHub API: `https://api.github.com/users/inyoung7-lab/repos`, `per_page=100`, 최대 10페이지(최대 1,000개)를 순차 조회합니다. 필터 변경은 재요청하지 않습니다.
+- 인증하지 않은 GitHub REST API 호출은 IP 기준 시간당 60회 제한을 받습니다. 공개 저장소 조회가 제한되면 안내와 재시도 버튼을 표시합니다. 반복 재시도는 제한 창이 초기화된 뒤 이용해 주세요. [GitHub REST API rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
 
 ## Formspree 문의 전송
 
@@ -34,6 +35,9 @@ Visual Studio Code에서 프로젝트 폴더를 열고 Live Server 확장으로 
 - [테스트 리포트](docs/test-report.md)
 - [평가 가이드](docs/evaluation-guide.md)
 - [증빙 색인](docs/evidence-index.md)
+- [Step 14 원문 요구사항 추적표](docs/original-requirements-traceability.md)
+- [보너스 검증](docs/bonus-verification.md)
+- [최종 체크리스트](docs/final-checklist.md)
 
 ## 배포 및 스크린샷
 
@@ -41,26 +45,33 @@ Visual Studio Code에서 프로젝트 폴더를 열고 Live Server 확장으로 
 
 배포 URL: [https://inyoung7-lab.github.io/ia-codyssey-allinone-test1-11/](https://inyoung7-lab.github.io/ia-codyssey-allinone-test1-11/)
 
-GitHub Pages는 `main` 브랜치의 `/ (root)`에서 제공합니다. Step 13-C에서 공개 URL의 HTTP 200 및 배포 화면을 확인했습니다. 이전 로컬 캡처는 공개 대상에서 제외하고, 배포 URL에서 새로 생성해 확인한 캡처만 포함합니다. 실제 Formspree 수신 증빙은 사용자가 별도 관리합니다.
+GitHub Pages는 `main` 브랜치의 `/ (root)`에서 제공합니다. Step 14-B 프로필 위치 변경 후 새 배포본을 검증하고 캡처했습니다. 이전 개발 캡처는 `screenshots/archive/step13/`에 보존하며 최신 배포 제출 화면과 구분합니다. 실제 Formspree 수신 증빙은 사용자가 별도 관리합니다.
 
 ## 현재 확인 결과
 
 - 공개 GitHub Pages URL에서 설치된 Chrome 158.0.8127.108 headless를 Playwright로 실행했습니다.
 - HTTP 200. Console error/warning/page error/failed request는 0건입니다. 실제 GitHub 공개 저장소 6개를 로드하고 CSS 1, Python 3, JavaScript 1, HTML 1, All 6의 결과 및 재요청 없는 필터 동작을 확인했습니다. 5개 viewport 모두 가로 overflow가 없습니다.
 - Formspree는 이번 QA에서 mock만 수행해 실제 요청 0회입니다. 2026-12-17 사용자 실제 제출과 Gmail 수신은 이전 검증 PASS 기록입니다.
-- Step 13-C 갱신: 체크리스트 96개 중 완료 96, 일부 0, 대기 0입니다. DEP-01/02, DOC-03/04/07/08/09를 배포 URL과 새 캡처로 확인했습니다.
+- Step 14-B에서 README 변경 후 최신 GitHub Pages 배포본을 Chrome 158 + Playwright로 확인했습니다. 수정된 About 이미지 위치, 5개 viewport, 인터랙션/API/form 회귀 결과는 [테스트 리포트](docs/test-report.md)에 기록했습니다.
+
+## Step 14-B 최종 반영
+
+- 원문 전체 요구사항과 별도 세부 기준은 [Step 14 추적표](docs/original-requirements-traceability.md), 4개 보너스 판정은 [보너스 검증](docs/bonus-verification.md)에 기록했습니다. 기존 96개 ID 집계는 별도로 유지했습니다.
+- 기존 체크리스트 96개는 96 PASS입니다. 원문 추적표는 21 PASS, PARTIAL 0, FAIL 0이며 보너스 4개 모두 PASS입니다.
+- GitHub 공개 API 비인증 요청은 요청 IP 기준 시간당 60회 제한이 적용될 수 있습니다. 제한 안내와 재시도 UI가 있습니다. [GitHub 공식 rate limit 안내](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
+- 프로필 placeholder는 About 소개 옆에 배치하고 Hero의 인사말·타이핑·CTA는 유지했습니다. 실제 인물 사진은 사용하지 않았습니다.
 
 ### 배포된 데스크톱 — 1440×900
 
-![GitHub Pages 배포 화면, 1440×900](screenshots/step13-desktop-1440-full.png)
+![GitHub Pages 배포 화면, 1440×900](screenshots/step14b-desktop-1440-full.png)
 
 ### 배포된 모바일 — 375×812
 
-![GitHub Pages 배포 화면, 375×812](screenshots/step13-mobile-375-full.png)
+![GitHub Pages 배포 화면, 375×812](screenshots/step14b-mobile-375-full.png)
 
 ### 배포된 다크 테마 — 1440×900
 
-![GitHub Pages 다크 테마, 1440×900](screenshots/step13-dark-1440-full.png)
+![GitHub Pages 다크 테마, 1440×900](screenshots/step14b-dark-1440-full.png)
 
 추가 viewport, 열린 모바일 메뉴 및 실제 GitHub API 필터 화면은 [증빙 색인](docs/evidence-index.md)에 있습니다.
 

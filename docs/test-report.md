@@ -260,3 +260,38 @@ Step 12 회귀 판정: PASS. 체크리스트는 96개 고유 ID, 완료 93, 일�
 - README의 배포 URL과 데스크톱/모바일/다크 캡처 링크를 갱신하고 증빙 색인을 추가했습니다.
 - 체크리스트: ID 96개, 고유 96, 중복 0, 완료 96, 일부 0, 대기 0. DEP-01, DEP-02, DOC-03을 포함한 최종 확인은 완료입니다.
 - Step 11-B 판정: PASS (로컬 Live Server/설치 Chrome 158 기준). GitHub Pages/배포 URL 미검증은 본 QA 범위 밖입니다.
+
+## Step 14 원문 요구사항 재검증 (2026-12-21)
+
+- 대상: 공개 Pages `https://inyoung7-lab.github.io/ia-codyssey-allinone-test1-11/`, 설치 Chrome 158.0.8127.108, Playwright. HTTP 200, 실제 GitHub API 저장소 6개. Console error/warning, page error, failed request는 검사 세션에서 0건.
+- viewport 375×812, 768×1024, 1024×768, 1280×720, 1440×900 모두 가로 overflow 없음. 모바일 메뉴와 Escape, `scrollY` 60/300의 UI 상태, system dark emulation 및 user override를 확인.
+- 타이핑 텍스트의 부분 진행/완료 및 reduced-motion 완료 상태를 확인. API mock은 All 2 → Python 1 필터, 403/429 rate-limit, 500 오류, empty 응답, 네트워크 abort 및 Retry 후 성공 복구를 확인했습니다. Form mock은 필드 오류/수정, HTTP 503 실패 뒤 값 보존을 확인했습니다. 실제 Formspree 제출은 0회.
+- 원문 요구사항 추적표에서 기존 96개 ID에 직접 해당하지 않는 세부 원문을 별도로 평가했습니다. About 내부 프로필 이미지 위치(현재 Hero에 배치)는 PARTIAL입니다.
+- README에 GitHub 비인증 REST API 시간당 60회 제한 설명을 추가했습니다. GitHub 공식 문서: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
+- 기존 96개 고유 ID/집계(96 완료, 0 일부, 0 대기)는 변경하지 않았습니다. 문서 변경은 로컬 작업 트리에만 있으며, Step 14 승인을 기다리는 동안 공개 commit/push를 수행하지 않았습니다.
+
+## Step 14-B 배치 변경 및 최신 Pages 전체 회귀 (2026-12-21)
+
+### 변경 전 상태 및 구현
+
+- 수정 전 브랜치 `main`, HEAD `4109dd5`, staged 0개. 이미 있던 Step 14 문서 수정은 보존했습니다. Git 작성자 주소의 도메인은 `users.noreply.github.com`입니다.
+- `index.html`: 유일한 `images/profile-placeholder.svg`와 alt를 `.about-intro`로 이동하고 소개 문단을 `.about-copy`로 묶었습니다. Hero에는 placeholder 중복이 없습니다. 기존 Hero의 인사말, typing, CTA와 CSS 장식은 유지했습니다.
+- `css/style.css`: mobile-first로 375px에서는 이미지 후 텍스트, 768px 이상에서 이미지·텍스트 좌우 배치, 1024px 이상에서 요약 카드 영역까지 2열 배치를 적용했습니다. 이미지 크기 제한으로 중간 폭에서도 겹치지 않게 했습니다.
+
+### 브라우저/배포 확인
+
+- Pages `https://inyoung7-lab.github.io/ia-codyssey-allinone-test1-11/`: 최신 commit `b481e97` 코드 반영, HTTPS HTTP 200. DOM에서 About 이미지 1개, Hero 이미지 0개, 이미지 `naturalWidth=150`, alt `최인영 프로필 사진 자리표시자`를 확인했습니다.
+- Chrome 158.0.8127.108 + Playwright에서 375×812, 768×1024, 1024×768, 1280×720, 1440×900 모두 document width가 viewport와 일치했습니다. image/text position은 모바일 세로, 태블릿/데스크톱 가로였고 겹침이 없었습니다.
+- 최신 배포 실제 GitHub API 응답 HTTP 200, 카드 6개. Python 필터 3개, 언어 전환 추가 요청 없음. 캡처는 API All 6/Python 3를 시각 확인했습니다.
+- 모바일 메뉴 열기/ Escape 닫힘, 부드러운 anchor 이동(Hero CTA 포함), header 60px, Top 300px와 클릭 후 최상단, Intersection Observer `threshold: 0.2`와 `is-visible` 상태를 확인했습니다.
+- 시스템 `prefers-color-scheme` dark → light 변경과 저장값이 없을 때의 반영, 사용자 토글 뒤에는 시스템 변경보다 사용자 선택이 우선하는 동작을 확인했습니다. 저장 테마의 reload 지속, reduced-motion 타이핑 즉시 전체 문자열도 확인했습니다.
+- typing은 일반 motion에서 완료 문자열 `Medical IT & AI Enthusiast`까지 표시됐습니다.
+- GitHub API는 실제 성공 외에 route mock 403/429 rate-limit 문구, 500, 빈 배열, 네트워크 실패와 Retry 성공 복구를 확인했습니다. Formspree는 유효성 오류/첫 오류 포커스, `POST` 성공 mock의 성공 문구·필드 초기화, 503 실패 mock의 값 보존을 확인했습니다. 실제 Formspree 요청은 0회입니다.
+- 공개 배포 브라우저 세션에서 Console error/warning, page error, failed request 및 HTTP 오류 0건. 설치된 Chrome/Playwright, CSS/HTML/JS 자산과 placeholder SVG가 정상 로드됐습니다.
+- 정적 확인: 네 JavaScript 파일 `node --check` 통과, 기존 96개 ID가 고유하고 개수 유지, inline event/style·민감 토큰·로컬 절대 경로를 공개 대상 변경분에서 발견하지 않았습니다. `git diff --check` 통과.
+
+### 최종 캡처 및 공개 상태
+
+- 최신 수정 배포에서 Step 14-B PNG 9개를 생성했습니다. 타이핑 완료 및 모든 reveal 섹션을 노출한 뒤 최상단에서 촬영했습니다. 데스크톱/모바일/다크 대표 3개는 육안 검토를 완료했고 폼 데이터/개인 이메일은 비어 있습니다.
+- 이전 Step 13 캡처는 `screenshots/archive/step13/`로 이동해 보존했고, 추적 불가한 로컬 29개도 유지했습니다. 최종 README/증빙 색인에는 새 파일을 연결했습니다.
+- 소스 커밋 `b481e97`을 승인된 `main`에 push한 뒤 실제 배포된 DOM과 API를 검증했습니다. 이후 README/체크리스트/추적표/보너스/가이드/증빙과 최신 캡처를 최종 공개 commit으로 push하고 Pages README 이미지 링크 및 로컬/원격 commit을 재확인했습니다.
