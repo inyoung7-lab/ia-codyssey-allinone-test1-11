@@ -383,15 +383,28 @@ img {
   justify-self: center;
 }
 
-.profile-image {
+.hero-art::before {
   position: relative;
   z-index: 1;
   width: 72%;
   aspect-ratio: 1;
   border: 0.5rem solid var(--color-surface);
   border-radius: 50%;
+  background: linear-gradient(145deg, var(--color-accent-soft), var(--color-surface));
+  box-shadow: var(--shadow-card);
+  content: "";
+}
+
+.profile-image {
+  display: block;
+  width: min(58vw, 13rem);
+  aspect-ratio: 1;
+  border: 0.5rem solid var(--color-surface);
+  border-radius: 50%;
   background: var(--color-accent-soft);
   box-shadow: var(--shadow-card);
+  object-fit: cover;
+  justify-self: center;
 }
 
 .hero-orbit {
@@ -467,6 +480,10 @@ img {
 }
 
 .about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
   color: var(--color-secondary);
 }
 
@@ -1048,9 +1065,19 @@ img {
   }
 
   .about-layout {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
     gap: var(--space-6);
+  }
+
+  .about-intro {
+    grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
+  }
+
+  .profile-image {
+    width: 100%;
+    max-width: 11rem;
+    justify-self: start;
   }
 
   .contact-layout {
@@ -1080,6 +1107,10 @@ img {
 
   .hero-art {
     width: min(35vw, 27rem);
+  }
+
+  .about-layout {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   }
 
   .about-cards {
