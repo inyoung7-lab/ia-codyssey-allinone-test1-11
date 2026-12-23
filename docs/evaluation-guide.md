@@ -90,7 +90,7 @@
 - 코드: [contact.js](../js/contact.js), [projects.js](../js/projects.js), [main.js](../js/main.js), [theme.js](../js/theme.js)
 - Formspree endpoint는 index의 form action과 contact.js 설정에서 같은 주소를 사용합니다. 실제 전송 성공과 Formspree/Gmail 수신은 2026-12-17 사용자 확인 기록이며, Step 14 이후 자동화는 mock으로 수행해 실제 메일을 재전송하지 않았습니다.
 - 실제 GitHub API 성공과 API 실패/빈 응답 mock은 구분해 기록합니다. 공개 API 저장소 개수는 계정 저장소 변화에 따라 달라질 수 있으므로 개수를 고정 성공 조건으로 설명하지 않습니다.
-- Step 14-B 기록에서 배포본의 5개 viewport, 주요 인터랙션, 테마, 실제 API와 mock 상태를 확인했습니다. Step 16-C2에서 모듈 하위 경로, 테마/시스템 선호도, 메뉴/스크롤, observer/reduced-motion, Formspree mock, 로컬 시각 증빙을 추가 검증했습니다.
+- Step 14-B 기록에서 배포본의 5개 viewport, 주요 인터랙션, 테마, 실제 API와 mock 상태를 확인했습니다. Step 16-C2에서 모듈 하위 경로, 테마/시스템 선호도, 메뉴/스크롤, observer/reduced-motion, Formspree mock, 로컬 시각 증빙을 검증했습니다. Step 16-D에서는 실제 Pages에 배포된 app.js와 모든 정적 리소스, 5개 viewport, 테마/메뉴/스크롤/observer/실 API 및 Formspree mock을 확인했습니다.
 
 ## 평가 질문
 

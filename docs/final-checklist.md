@@ -29,3 +29,13 @@
 - 제출 폴더: `Desktop/ia-codyssey-allinone-test1-11-submission`; ZIP에 8개 제출 파일이 있으며 각 항목의 SHA-256을 실제 폴더 파일과 대조해 일치 확인했습니다.
 - GitHub Pages README 및 이미지 상대 링크를 공개 URL에서 확인했습니다. 공개 URL 최신 배포와 로컬/원격 commit 일치는 테스트 리포트에 기록합니다.
 - Codyssey 플랫폼에는 제출하지 않았습니다. Step 15 승인 전 대기합니다.
+
+## Step 16-D 실제 배포 최종 확인 (2026-12-23)
+
+- [x] 최신 main 배포에서 app.js type=module/defer 및 네 모듈, CSS/favicon/profile 이미지 로드
+- [x] Chrome 158, 5개 주요 폭 및 3개 breakpoint 경계 overflow 없음
+- [x] 테마/system/localStorage, 메뉴/앵커/Escape, 스크롤 경계/Top, typing/observer
+- [x] 실 GitHub API 1회 HTTP 200, 6 repo. 폼 및 language-filter regression은 mock
+- [x] 실제 Pages desktop/mobile/dark full-page 캡처 3개를 생성하고 열어 검토
+- [x] 실제 Formspree 0회, 네이토 평가 및 Codyssey 제출 미실행
+- 실제 Pages 캡처: step16d-desktop-1440-full.png, step16d-mobile-375-full.png, step16d-dark-1440-full.png. 자세한 결과는 docs/test-report.md Step 16-D2에 기록했습니다.

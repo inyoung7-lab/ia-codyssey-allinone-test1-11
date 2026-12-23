@@ -44,3 +44,12 @@
 - `screenshots/step16c2-desktop-dark-local.png` — 1440px 전체 페이지, 다크 모드
 
 상세 결과는 [테스트 리포트](test-report.md)의 Step 16-C2 항목을 참조합니다.
+## Step 16-D2 실제 GitHub Pages 증빙 (2026-12-23)
+
+다음 이미지는 최신 GitHub Pages URL에서 Chrome 158 + Playwright로 생성하고 직접 열어 검토했습니다. 6개 공개 저장소는 한 번 받은 실제 API 응답을 캡처 context에서 재사용했으며 추가 실 API 요청은 없었습니다. 개인 이메일이나 폼 입력값은 캡처에 없습니다.
+
+- `screenshots/step16d-desktop-1440-full.png` — 실제 배포 1440px 전체 페이지, 라이트
+- `screenshots/step16d-mobile-375-full.png` — 실제 배포 375px 전체 페이지
+- `screenshots/step16d-dark-1440-full.png` — 실제 배포 1440px 전체 페이지, 다크
+
+배포 API 응답/필터 mock 구분과 Console/Network 결과는 [테스트 리포트](test-report.md)의 Step 16-D2를 참조합니다.

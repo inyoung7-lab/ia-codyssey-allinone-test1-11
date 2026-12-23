@@ -379,3 +379,30 @@ Step 12 회귀 판정: PASS. 체크리스트는 96개 고유 ID, 완료 93, 일�
 - 공개 Pages는 HTTP 200이었으나 구버전 HTML이 main/theme/projects/contact 네 파일을 각각 직접 로드하고 `js/app.js`는 없어 최신 commit이 배포되지 않은 상태였습니다. 배포 기능 검증, Step 16-D 배포 캡처 및 제출 패키지 갱신은 수행/완료로 처리하지 않습니다.
 - API request minimization 보충: mock route가 누락된 최초 캡처 세션의 3개 페이지, 초기 다크 재촬영 1개 페이지, 공개 Pages 확인 1개 페이지가 GitHub API를 호출했을 수 있습니다(최대 5회 시도). 첫 데스크톱 화면에서만 저장소 6개 응답을 확인했고 나머지 status log는 보존되지 않았습니다. C2 최종 캡처 3개는 API mock으로 다시 만들었습니다. 실제 Formspree 요청은 없습니다.
 - 기존 Desktop 제출 폴더와 ZIP은 이번에는 갱신하지 않았습니다. 배포되지 않은 로컬 mock 이미지를 공개 배포 증빙으로 넣지 않기 위해 보류했습니다. 원격 인증 후 push/Pages 갱신을 마친 다음 실제 Pages 캡처와 패키지를 갱신해야 합니다.
+## Step 16-D2 — 실제 GitHub Pages 배포 QA (2026-12-23)
+
+### Git/배포 확인
+
+- `gh auth status`에서 `inyoung7-lab` active 및 필요한 scope를 확인하고 `gh auth setup-git`를 실행했습니다. fetch 직후 원격 main은 e9f7d65였고 로컬의 f5d17a3, 5227ec5 두 커밋만 앞서 있었습니다. 예상하지 않은 원격 변경이 없어 force 없이 push했습니다.
+- push 완료: `e9f7d65..5227ec5 main -> main`. 이후 Pages HTML이 새 module 구조를 제공할 때까지 HTML GET만 반복했습니다. 최종 URL은 `https://inyoung7-lab.github.io/ia-codyssey-allinone-test1-11/`입니다.
+- 공개 index 응답 HTTP 200. script는 `js/app.js` 한 개, `type=module`, `defer`이며 구버전 직접 로드 네 개는 없습니다. app.js와 main/theme/projects/contact 모듈, CSS, favicon.svg, profile-placeholder.svg가 로드됐습니다. `dark-mode` class/data-theme도 배포 브라우저에서 일치했습니다.
+
+### Chrome 158 / Playwright 결과
+
+- 배포 API 요청은 한 번만 실행했습니다. GitHub API HTTP 200, 저장소 6개, 실제 카드 6개. API status 외에 Console error/warning, pageerror, 실패 요청, HTTP 오류는 모두 0건입니다.
+- 375×812, 768×1024, 1024×768, 1280×720, 1440×900에서 overflow가 없고 프로젝트 grid가 1/2/3열로 변경됩니다. 599/600, 767/768, 1023/1024 경계도 overflow 없이 모바일 nav/데스크톱 nav 전환을 확인했습니다.
+- 모바일 메뉴 반복 토글, About 링크 이동 후 닫힘, Escape, 768px 메뉴 초기화를 확인했습니다. 헤더 59/60px와 Top 299/300px 경계가 일치합니다. Top smooth scroll은 완료 프레임까지 기다려 scrollY 1px에 도달했습니다. 앵커 behavior는 smooth입니다.
+- 실제 응답 화면에서 Hero 타이핑 완료와 IntersectionObserver threshold 0.2를 확인했습니다. 별도 emulated deployment-origin context에서 시스템 dark 초기화/변경, 사용자 선택 우선, class/data-theme, localStorage 저장 및 reload 복원을 확인했습니다.
+- Contact는 deployed origin에서 Formspree 응답 success/503을 mock했습니다. 두 요청 모두 mock이고 필드 초기화/실패 값 보존을 확인했습니다. 실제 Formspree 요청은 0회입니다.
+- API 응답을 메모리에 보관해 필터 회귀 mock과 세 스크린샷에 재사용했습니다. 필터 mock은 All/Python/HTML/JavaScript 반복 변경에도 초기 API mock 1회만 요청했습니다. 실 API 재호출은 없었습니다. mock과 실 응답은 구분합니다.
+
+### 실제 Pages 증빙
+
+- `screenshots/step16d-desktop-1440-full.png`
+- `screenshots/step16d-mobile-375-full.png`
+- `screenshots/step16d-dark-1440-full.png`
+
+세 PNG는 GitHub Pages URL에서 Chrome으로 촬영했고 직접 열어 확인했습니다. 6개 실제 API 프로젝트 응답 데이터는 첫 실응답을 저장해 추가 API 호출 없이 캡처 context에 재사용했습니다. 다크 모드에서도 모든 섹션과 카드가 표시되고 가로 넘침이 없으며 프로필은 기존 placeholder 이미지입니다.
+- 처음에는 Top 버튼 결과를 smooth scroll 도중 읽는 harness 타이밍 문제로 한 assertion이 실패했습니다. 일반 motion에서는 완료까지 대기하고, reduced-motion context에서도 별도 확인해 동작을 재검증했습니다. 제품 코드 결함은 발견하지 않았습니다.
+- 실제 Formspree, 네이토 재평가, Codyssey 제출은 하지 않았습니다. Step 16-C2 로컬 mock 캡처와 이 실제 Pages 캡처는 별개입니다.
+- 상위 테스트 로그의 menu/scroll 묶음은 Top의 smooth animation 진행 중인 scrollY=116 프레임에서 읽혀 실패 판정이 났습니다. 같은 배포에서 reduced-motion context로 59/60·299/300과 Top=0을 다시 통과했고, 일반 motion에서는 smooth anchor 및 Top 이동 완료 후 scrollY=1을 확인했습니다. 최종 기능 결과는 PASS이며 해당 초기 assertion은 harness timing 한계입니다.

@@ -155,3 +155,11 @@
 - GitHub 인증 확인은 `gh auth status` HTTP 401로 실패했습니다. `git fetch`도 `.git/FETCH_HEAD` 접근과 remote 인증 문제로 완료되지 않아 원격 main 비교와 push를 중단했습니다. 전역 Git 설정은 변경하지 않았습니다.
 - 공개 Pages는 HTTP 200이지만 app.js가 없고 기능 JS 4개 직접 로드 상태였습니다. 따라서 새 모듈 구조가 배포됐다고 표시하지 않습니다. 실제 Step 16-D 캡처, 제출 폴더/ZIP 갱신도 배포 뒤로 보류했습니다.
 - mock 누락 캡처 흐름의 API 시도 가능성은 test-report에 최대 5회로 기록했습니다. 최종 Step 16-C2 캡처는 mock으로 재생성됐고 실제 Formspree는 보내지 않았습니다.
+## Step 16-D2 — GitHub 반영 및 Pages 배포 검증 (2026-12-23)
+
+- gh auth status에서 inyoung7-lab active 확인, gh auth setup-git 실행. fetch 결과 원격 main은 push 전 e9f7d65로 로컬 HEAD보다 뒤처졌고 예상 밖 commit/분기는 없었습니다. 두 로컬 commit을 fast-forward push했습니다: f5d17a3 코드/기능 설명 및 C2 증빙, 5227ec5 인증 차단/제약 기록.
+- Pages가 새 index.html을 제공할 때까지 HTML만 poll했습니다. 배포본에서 app.js type=module/defer, 네 기능 모듈, CSS/favicon/profile, dark-mode class를 확인했습니다.
+- Chrome 158 + Playwright 실제 Pages: 실제 API 1회, HTTP 200/저장소 6개. 응답을 캡처에 재사용해 추가 API 요청을 피했습니다. 5개 주요 viewport+6 경계 폭 overflow 없음, theme/system/storage, menu/link/Escape, 59/60·299/300, Top 완료, typing/Observer, Formspree success/failure mock 통과. 실제 Formspree 0회.
+- Pages 캡처 step16d-desktop-1440-full.png, step16d-mobile-375-full.png, step16d-dark-1440-full.png를 생성하고 열어 확인했습니다. profile placeholder가 로드되고 모든 reveal가 나타났으며 잘림/겹침이 보이지 않았습니다.
+- 최초 스크롤 검증은 smooth 이동 도중 읽어 harness 판정이 실패했으나, reduced-motion 경계 검사와 smooth 완료를 기다리는 일반 motion 검증으로 정상 동작을 확인했습니다. 제품 결함은 아닙니다.
+- README/검증문서/요구사항·증빙 색인을 최신 Pages 결과에 맞게 갱신했습니다. 제출 폴더와 ZIP은 별도 최신 캡처/해시 갱신 작업 중입니다. 실제 이메일/네이토/플랫폼 제출은 실행하지 않았습니다.

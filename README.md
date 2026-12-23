@@ -1,4 +1,4 @@
-﻿# 최인영 포트폴리오
+# 최인영 포트폴리오
 
 인제대학교 의료IT학과에 재학 중인 최인영(Choi In Young)의 학습과 프로젝트 경험을 소개하는 반응형 포트폴리오입니다. PoseFit 스쿼트 영상 분석과 AI Travel Planner 팀 프로젝트, 경남 코디세이 활동과 발표 경험을 담았습니다. 순수 HTML, CSS, JavaScript만 사용합니다.
 
@@ -72,16 +72,16 @@ Visual Studio Code에서 프로젝트 폴더를 열고 Live Server 확장으로 
 
 배포 URL: [https://inyoung7-lab.github.io/ia-codyssey-allinone-test1-11/](https://inyoung7-lab.github.io/ia-codyssey-allinone-test1-11/)
 
-GitHub Pages는 `main` 브랜치의 `/ (root)`에서 제공합니다. Step 14-B 프로필 위치 변경 후 새 배포본을 검증하고 캡처했습니다. 이전 개발 캡처는 `screenshots/archive/step13/`에 보존하며 최신 배포 제출 화면과 구분합니다. 실제 Formspree 수신 증빙은 사용자가 별도 관리합니다.
+GitHub Pages는 `main` 브랜치의 `/ (root)`에서 제공합니다. Step 16-D의 app.js 모듈 진입점 및 테마 변경을 실제 GitHub Pages에서 검증하고 최신 캡처를 만들었습니다. 이전 개발 캡처는 `screenshots/archive/step13/`에 보존하며 최신 배포 제출 화면과 구분합니다. 실제 Formspree 수신 증빙은 사용자가 별도 관리합니다.
 
 ## 현재 확인 결과
 
 - 공개 GitHub Pages URL에서 설치된 Chrome 158.0.8127.108 headless를 Playwright로 실행했습니다.
 - HTTP 200. Console error/warning/page error/failed request는 0건입니다. 실제 GitHub 공개 저장소 6개를 로드하고 CSS 1, Python 3, JavaScript 1, HTML 1, All 6의 결과 및 재요청 없는 필터 동작을 확인했습니다. 5개 viewport 모두 가로 overflow가 없습니다.
 - Formspree는 이번 QA에서 mock만 수행해 실제 요청 0회입니다. 2026-12-17 사용자 실제 제출과 Gmail 수신은 이전 검증 PASS 기록입니다.
-- Step 14-B에서 README 변경 후 최신 GitHub Pages 배포본을 Chrome 158 + Playwright로 확인했습니다. 수정된 About 이미지 위치, 5개 viewport, 인터랙션/API/form 회귀 결과는 [테스트 리포트](docs/test-report.md)에 기록했습니다.
+- Step 16-D에서 최신 GitHub Pages 배포본을 Chrome 158 + Playwright로 확인했습니다. 수정된 About 이미지 위치, 5개 viewport, 인터랙션/API/form 회귀 결과는 [테스트 리포트](docs/test-report.md)에 기록했습니다.
 
-## Step 14-B 최종 반영
+## Step 16-D 실제 GitHub Pages 최종 검증
 
 - 원문 전체 요구사항과 별도 세부 기준은 [Step 14 추적표](docs/original-requirements-traceability.md), 4개 보너스 판정은 [보너스 검증](docs/bonus-verification.md)에 기록했습니다. 기존 96개 ID 집계는 별도로 유지했습니다.
 - 기존 체크리스트 96개는 96 PASS입니다. 원문 추적표는 21 PASS, PARTIAL 0, FAIL 0이며 보너스 4개 모두 PASS입니다.
@@ -90,15 +90,15 @@ GitHub Pages는 `main` 브랜치의 `/ (root)`에서 제공합니다. Step 14-B 
 
 ### 배포된 데스크톱 — 1440×900
 
-![GitHub Pages 배포 화면, 1440×900](screenshots/step14b-desktop-1440-full.png)
+![GitHub Pages 최신 배포 화면, 1440×900](screenshots/step16d-desktop-1440-full.png)
 
 ### 배포된 모바일 — 375×812
 
-![GitHub Pages 배포 화면, 375×812](screenshots/step14b-mobile-375-full.png)
+![GitHub Pages 최신 배포 화면, 375×812](screenshots/step16d-mobile-375-full.png)
 
 ### 배포된 다크 테마 — 1440×900
 
-![GitHub Pages 다크 테마, 1440×900](screenshots/step14b-dark-1440-full.png)
+![GitHub Pages 최신 다크 테마, 1440×900](screenshots/step16d-dark-1440-full.png)
 
 추가 viewport, 열린 모바일 메뉴 및 실제 GitHub API 필터 화면은 [증빙 색인](docs/evidence-index.md)에 있습니다.
 

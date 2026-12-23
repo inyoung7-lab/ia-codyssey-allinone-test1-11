@@ -1,4 +1,4 @@
-﻿# 요구사항 체크리스트
+# 요구사항 체크리스트
 
 상태 기준: `대기`는 아직 구현하지 않음, `진행 중`은 일부만 구현, `완료`는 구현 후 검증까지 마침.
 
@@ -88,17 +88,17 @@
 | BONUS-03 | Formspree 실제 이메일 전송 | `js/contact.js`, `index.html` | Formspree 제출 기록과 실제 받은 편지함 확인 | 완료 (실제 사용자 수동 검증, 2026-12-17) |
 | BONUS-04 | `prefers-color-scheme` 시스템 테마 감지 | `js/theme.js`, `css/style.css` | Chrome media emulation으로 시스템 선호도 변경 및 사용자 저장값 우선 확인 | 완료 (Playwright Chrome emulation 확인; 물리 OS 설정 변경은 미실행) |
 | DEP-01 | GitHub Pages 배포 | GitHub 저장소 설정 | 공개 배포 URL 접속 | 완료 (main / root에서 제공, HTTPS 200 확인) |
-| DEP-02 | 배포 URL에서 전체 기능 검증 | 배포 사이트 | 배포 환경 테스트 기록 | 완료 (Chrome Playwright 배포 회귀 30/30 PASS, API/Formspree mock 구분) |
+| DEP-02 | 배포 URL에서 전체 기능 검증 | 배포 사이트 | 배포 환경 테스트 기록 | 완료 (Step 16-D 최신 Pages app.js 배포와 Chrome 회귀, 실 API 1회 및 폼 mock 확인) |
 | DOC-01 | README 프로젝트 설명 작성 | `README.md` | 내용 검토 | 완료 (Step 02~04 구현) |
 | DOC-02 | README 사용 기술 기재 | `README.md` | 내용 검토 | 완료 (Step 02~04 구현) |
-| DOC-03 | README 배포 URL 기재 | `README.md` | URL 접속 확인 | 완료 (README 링크 및 HTTP 200 확인) |
-| DOC-04 | README 스크린샷 포함 | `README.md`, `screenshots/` | 공개 캡처 출처/내용 검증 및 상대 경로 이미지 확인 | 완료 (배포 URL에서 새로 캡처·육안 검토한 desktop/mobile/dark 이미지 연결) |
+| DOC-03 | README 배포 URL 기재 | `README.md` | URL 접속 확인 | 완료 (Step 16-D README의 최신 실제 Pages 캡처 링크 확인) |
+| DOC-04 | README 스크린샷 포함 | `README.md`, `screenshots/` | 공개 캡처 출처/내용 검증 및 상대 경로 이미지 확인 | 완료 (Step 16-D Pages desktop/mobile/dark 캡처 링크 및 육안 검토) |
 | DOC-05 | README에 스크롤 기준값 명시 | `README.md` | 300px/60px 기준 확인 | 완료 (구현 및 정적 검사) |
 | DOC-06 | README에 Observer 임계값 명시 | `README.md` | threshold 0.2 기재 확인 | 완료 (구현 및 정적 검사) |
-| DOC-07 | 데스크톱 스크린샷 확보 | `screenshots/` | 배포된 사이트의 검증된 Playwright Chrome 캡처 확인 | 완료 (1024/1280/1440px 캡처 확인) |
-| DOC-08 | 모바일 스크린샷 확보 | `screenshots/` | 배포된 사이트 375px 및 모바일 메뉴 캡처 확인 | 완료 (375×812 전체 및 메뉴 열림 캡처 확인) |
-| DOC-09 | 다크 모드 스크린샷 확보 | `screenshots/` | 배포된 사이트 다크 모드 캡처 및 검토 | 완료 (1440px 다크 테마 배포 캡처 확인) |
-| QA-01 | 최신 Chrome에서 정상 동작 확인 | 테스트 기록 | Chrome 버전, Console/Network, 뷰포트 및 기능 결과 기록 | 완료 (설치된 Chrome 158 headless Playwright 실브라우저 검사) |
+| DOC-07 | 데스크톱 스크린샷 확보 | `screenshots/` | 배포된 사이트의 검증된 Playwright Chrome 캡처 확인 | 완료 (Step 16-D 1440px 실제 Pages 캡처 및 5개 폭 회귀) |
+| DOC-08 | 모바일 스크린샷 확보 | `screenshots/` | 배포된 사이트 375px 및 모바일 메뉴 캡처 확인 | 완료 (Step 16-D 375×812 실제 Pages 전체 캡처) |
+| DOC-09 | 다크 모드 스크린샷 확보 | `screenshots/` | 배포된 사이트 다크 모드 캡처 및 검토 | 완료 (Step 16-D 1440px 실제 Pages 다크 캡처) |
+| QA-01 | 최신 Chrome에서 정상 동작 확인 | 테스트 기록 | Chrome 버전, Console/Network, 뷰포트 및 기능 결과 기록 | 완료 (Chrome 158 Playwright 최신 Pages 모듈/기능 회귀) |
 
 | BAS-06 | favicon 연결 및 SVG 아이콘 제공 | index.html, images/favicon.svg | favicon 요청 상태 및 브라우저 탭 표시 확인 | 완료 (Step 02~04 구현) |
 

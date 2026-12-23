@@ -8,3 +8,10 @@
 | BONUS-04 시스템 테마 감지 | `js/theme.js:4-47`, `css/style.css:1-30` | Chrome emulation의 시스템 dark 선택에서 dark 테마 적용을 확인하고, 저장값이 없는 상태에서 버튼으로 light를 선택한 뒤 시스템 dark보다 사용자 선택이 우선하는 것을 확인했습니다. OS 설정은 바꾸지 않았습니다. | PASS |
 
 실제 Formspree 수신을 새로 입증할 필요가 있다면 사용자가 직접 사이트에서 1회 제출하고 본인 메일함에서 확인해야 합니다. Step 14 중에는 제출하지 않았습니다.
+
+## Step 16-D 실제 Pages 재확인 (2026-12-23)
+
+- BONUS-01 실제 API를 단 한 번 요청해 6개 저장소가 표시됐습니다. All/language 반복 필터와 무추가요청은 테스트용 route mock 1회 데이터로 검증했습니다. 앞서 기록된 실제 Python 3/6 결과는 기존 확인으로 유지하며 새 실 API 반복은 하지 않았습니다.
+- BONUS-02 실제 배포 Hero typing 최종 문자열과 threshold 0.2를 확인했습니다.
+- BONUS-03 deployed origin의 success/503은 mock, 실제 메일 요청은 0회입니다. 실제 Formspree/Gmail 수신은 2026-12-17 사용자 수동 확인입니다.
+- BONUS-04 시스템 테마 emulation과 사용자 저장 우선순위를 실제 Pages origin에서 확인했습니다.

@@ -43,3 +43,8 @@
 ## Step 14-B 현재 판정
 
 프로필 배치 PARTIAL은 Step 14-B에서 수정했고 공개 Pages 배포 후 재검증했습니다. 실계정의 Formspree 수신은 2026-12-17 사용자 확인 이력으로만 입증하며, Step 14-B에서는 실제 전송하지 않았습니다.
+
+## Step 16-D 공개 배포 검증 (2026-12-23)
+
+- 최신 배포 index.html은 js/app.js만 module/defer로 연결하고 네 기능 모듈을 정상 로드했습니다. HTTP 200, Console/pageerror/failed request 0건입니다. 실제 GitHub API는 1회 요청해 6개 공개 저장소를 받았고, 언어 필터 변경은 mock 테스트에서 재호출되지 않았습니다.
+- 375×812, 768×1024, 1024×768, 1280×720, 1440×900과 breakpoint 경계를 확인했습니다. overflow 없음. 최신 Pages desktop/mobile/dark 스크린샷은 README에 연결했습니다.
