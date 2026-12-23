@@ -371,3 +371,11 @@ Step 12 회귀 판정: PASS. 체크리스트는 96개 고유 ID, 완료 93, 일�
 - 원문 추적 문서는 21개 ID 목록이 아니라 14개 범주 행으로 원문 기준을 묶고 있습니다. 21/21 PASS는 기존 사용자가 전달한 집계로 보존했으며, 이번에 21개의 개별 항목을 새로 재계산/재검증했다고 주장하지 않습니다. 네이토 원문 평가 문항도 확보되지 않아 임의 문항을 추가하지 않았습니다.
 
 - API 호출 제한 관련 보충: 첫 캡처 자동화의 페이지 3회와 초기 다크 재촬영 1회에는 API route mock이 연결되지 않아 실제 GitHub API 요청이 시도됐을 수 있습니다. 첫 데스크톱 캡처에는 실제 저장소 6개가 나타나 최소 1회 실제 응답은 확인됐지만, 나머지 3회의 상태 로그는 저장하지 않았습니다. 해당 캡처는 모두 폐기/덮어쓰고 최종 3개 캡처는 mock route로 다시 생성했습니다. 이번 누락을 품질 기록에 남깁니다.
+
+## Step 16-D 상태 — push/Pages 갱신 보류 (2026-12-23)
+
+- 커밋 전 JS 5개 `node --check`, app.js import/HTML 연결, 개인정보·비밀키 패턴, 제외 대상 및 `git diff --check`를 확인했습니다. 공개에서 제외하던 기존 스크린샷 29개와 debug.log/임시 harness는 staged 목록에 없습니다. Formspree endpoint는 유지됩니다.
+- 사용자 승인 변경은 `f5d17a3 fix: address Neito evaluation feedback and verify regressions`로 로컬 commit했습니다. 당시 로컬 HEAD는 `f5d17a3`; push는 실행되지 않았습니다. `gh auth status`가 등록 계정 token에 HTTP 401을 반환했고 `git fetch origin main`도 인증/TLS 및 FETCH_HEAD sandbox 쓰기 제한으로 완료되지 않았습니다. 따라서 원격 main 최신 HEAD/충돌 여부는 이번 세션에서 검증하지 못했습니다.
+- 공개 Pages는 HTTP 200이었으나 구버전 HTML이 main/theme/projects/contact 네 파일을 각각 직접 로드하고 `js/app.js`는 없어 최신 commit이 배포되지 않은 상태였습니다. 배포 기능 검증, Step 16-D 배포 캡처 및 제출 패키지 갱신은 수행/완료로 처리하지 않습니다.
+- API request minimization 보충: mock route가 누락된 최초 캡처 세션의 3개 페이지, 초기 다크 재촬영 1개 페이지, 공개 Pages 확인 1개 페이지가 GitHub API를 호출했을 수 있습니다(최대 5회 시도). 첫 데스크톱 화면에서만 저장소 6개 응답을 확인했고 나머지 status log는 보존되지 않았습니다. C2 최종 캡처 3개는 API mock으로 다시 만들었습니다. 실제 Formspree 요청은 없습니다.
+- 기존 Desktop 제출 폴더와 ZIP은 이번에는 갱신하지 않았습니다. 배포되지 않은 로컬 mock 이미지를 공개 배포 증빙으로 넣지 않기 위해 보류했습니다. 원격 인증 후 push/Pages 갱신을 마친 다음 실제 Pages 캡처와 패키지를 갱신해야 합니다.

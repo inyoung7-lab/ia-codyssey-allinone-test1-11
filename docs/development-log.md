@@ -148,3 +148,10 @@
 - Chrome full-page local HTTP mock 캡처 3개를 만들고 열어 확인했습니다: desktop light, mobile, desktop dark. 문서와 evidence index에 해당 파일을 로컬 mock 증빙으로 구분해 기록했습니다.
 - 체크리스트 표는 96 ID 모두 완료/진행 0/대기 0으로 집계됩니다. 이 상태는 앞서 전달된 93/0/3과 달라 대기 항목을 추정하거나 재작성하지 않았습니다. Step 16-C2는 PARTIAL에서 PASS로 갱신합니다. 네이토 재평가 및 Git 작업은 하지 않았습니다.
 - 보충: 첫 시각 캡처 구동에서 API route mock 연결을 빠뜨려 최대 4회 페이지 요청 시도가 있었고, 첫 캡처에서만 실제 저장소 6개 응답이 화면에 나타났습니다. 응답별 로그는 없어 나머지는 미확인입니다. 최종 캡처는 모두 mock으로 덮어썼고 이 누락을 test-report에 기록했습니다.
+
+## Step 16-D 진행 상태 — 인증 대기
+
+- 사전검사 후 사용자 승인 메시지 `fix: address Neito evaluation feedback and verify regressions`로 `f5d17a3` 로컬 commit을 생성했습니다. 기존 제외 캡처 29개, debug.log, 임시 Playwright harness는 staged commit에 들어가지 않았습니다.
+- GitHub 인증 확인은 `gh auth status` HTTP 401로 실패했습니다. `git fetch`도 `.git/FETCH_HEAD` 접근과 remote 인증 문제로 완료되지 않아 원격 main 비교와 push를 중단했습니다. 전역 Git 설정은 변경하지 않았습니다.
+- 공개 Pages는 HTTP 200이지만 app.js가 없고 기능 JS 4개 직접 로드 상태였습니다. 따라서 새 모듈 구조가 배포됐다고 표시하지 않습니다. 실제 Step 16-D 캡처, 제출 폴더/ZIP 갱신도 배포 뒤로 보류했습니다.
+- mock 누락 캡처 흐름의 API 시도 가능성은 test-report에 최대 5회로 기록했습니다. 최종 Step 16-C2 캡처는 mock으로 재생성됐고 실제 Formspree는 보내지 않았습니다.
