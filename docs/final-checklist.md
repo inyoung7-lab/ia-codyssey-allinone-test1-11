@@ -41,3 +41,8 @@
 - 실제 Pages 캡처: step16d-desktop-1440-full.png, step16d-mobile-375-full.png, step16d-dark-1440-full.png. 자세한 결과는 docs/test-report.md Step 16-D2에 기록했습니다.
 
 - [x] Desktop 제출 폴더와 ZIP 각각 8개 파일, ZIP contents와 폴더 hashes 일치 확인
+
+## Step 16-F 최종 사전평가 판정
+
+- 네이토 3차 결과 14/15 PASS (93%)를 최종 사전평가로 채택. 기존 FAIL 6개 중 5개 해결, 기존 PASS 9개 유지, #6의 style.css/styles.css 파일명 차이만 남음.
+- 공식 미션 지시와 CSS-01에 따라 css/style.css 유지. 별도 공식 PDF 원문 미확보를 기록하고 4차 평가 및 Codyssey 제출은 하지 않음.

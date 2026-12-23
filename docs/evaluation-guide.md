@@ -126,3 +126,11 @@
 - GitHub API 실제 공개 저장소 5개를 1회 불러왔고, Python 3/JavaScript 1/HTML 1/All 5 및 추가 API 요청 없는 필터를 확인했습니다. 오류/빈/XSS와 Formspree success/503는 mock입니다. 실제 Formspree 수신은 Step 10-B 사용자 PASS 기록이며 이번에는 재전송하지 않았습니다.
 - 실사이트 로드 Console error/warning/pageerror/failed request는 0건입니다. 의도된 Formspree mock 503은 별도입니다. 이전 화면의 Console 7건은 원문이 없어 개별 원인을 확정하지 못했습니다. DevTools GUI screenshot은 없고 로그 결과는 test-report.md에 있습니다.
 - Step 13-C 체크리스트 최신 집계: 96개, 완료 96, 일부 0, 대기 0. 검증 결과와 새 증빙은 `test-report.md` 및 `evidence-index.md`를 참조하세요.
+
+## CSS 파일명에 관한 동료평가 설명
+
+공식 미션 지시와 프로젝트 CSS-01은 `css/style.css`를 사용하도록 명시합니다. 따라서 해당 경로를 유지합니다. 네이토 3차 평가 요약은 `styles.css`와의 파일명 차이를 #6의 유일한 FAIL로 제시했지만, 정확한 평가 문항 원문과 별도 공식 PDF는 확보하지 못했습니다. 두 기준이 충돌할 때는 미션의 지정 경로를 우선해 기존 CSS 파일과 연결을 그대로 유지했다고 설명하면 됩니다. 중복 CSS 파일은 만들지 않았습니다.
+
+“원래 미션과 CSS-01에서 `css/style.css`를 지정해 이 경로를 유지했습니다. 네이토 3차 요약에는 `styles.css`가 언급됐지만, CSS 코드나 기능 문제가 아니라 파일명 기준 차이로 이해하고 있습니다.”
+
+현재 네이토 최종 사전평가 채택 결과는 **14/15 PASS**입니다. 마지막 평가 기회는 아직 사용하지 않았습니다.
