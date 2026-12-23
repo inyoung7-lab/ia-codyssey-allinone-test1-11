@@ -6,7 +6,33 @@
 
 - HTML5 시맨틱 구조와 접근성 속성
 - CSS3 변수, Flexbox, Grid, 모바일 우선 레이아웃, 라이트/다크 테마
-- Vanilla JavaScript: 모바일 메뉴, 스크롤 UI, 테마 저장/시스템 감지, Intersection Observer, 타이핑 효과, 폼 검증, GitHub API, 언어 필터
+- Vanilla JavaScript ES Modules: `js/app.js` 진입점과 기능별 `main.js`, `theme.js`, `projects.js`, `contact.js`
+- 모바일 메뉴, 스크롤 UI, 테마 저장/시스템 감지, Intersection Observer, 타이핑 효과, 폼 검증, GitHub API, 언어 필터
+
+## JavaScript 구조와 이벤트 처리
+
+`index.html`은 `js/app.js` 모듈을 한 번 불러오고, 이 진입점이 메뉴/스크롤, 테마, 프로젝트, 문의 폼 모듈을 import합니다. 모듈은 파일별 책임을 유지합니다. ES Module은 기본적으로 HTML 파싱 후 지연 실행됩니다. script에는 기존 요구사항과 실행 시점을 알아보기 쉽도록 `defer`도 남겼지만 module script에서는 추가 지연 효과가 없습니다. 각 기능은 IIFE 안에서 초기화하고 `window` 전역 이름을 만들지 않습니다.
+
+HTML은 콘텐츠와 버튼·폼 구조를 제공하고 JavaScript는 `addEventListener`로 동작을 연결합니다. 이벤트 위임은 부모 요소에 한 리스너를 두고 이벤트 대상의 조상에서 처리를 찾는 방식입니다. 이 페이지에서는 내부 앵커 click 처리를 `document`에 위임합니다(`js/main.js`). 프로젝트 필터는 현재 `forEach()`로 각 버튼에 리스너를 연결합니다. 필터를 다시 그릴 때 `innerHTML`로 기존 버튼 노드를 교체한 다음 새 노드에 연결하므로 같은 노드에 리스너가 누적되지 않습니다. 모듈 진입점은 한 번만 로드되며, 기능별 초기화도 한 번 실행됩니다.
+
+## 레이아웃과 반응형 설계
+
+- Flexbox는 한 축을 중심으로 항목을 배치합니다. 헤더와 내비게이션은 로고·메뉴·버튼을 한 줄에서 정렬하고 간격을 조정하므로 `css/style.css`의 `.header-inner`, `.nav-list`에 사용합니다.
+- Grid는 행과 열을 함께 배치합니다. Projects는 `repeat(auto-fit, minmax(...))`로 카드 열을 공간에 맞춰 만들고, Skills는 화면 폭에 따라 카드 열 수를 바꾸므로 `.projects-grid`, `.skills-grid`에 사용합니다.
+- 기본 규칙은 좁은 모바일 화면에 맞춥니다. 600px부터 About/Skills 카드가 두 열이 되고, 768px부터 메뉴가 가로 내비게이션으로 바뀌며 Hero와 Contact도 넓은 배치를 사용합니다. 1024px부터 About 소개와 요약 카드가 좌우로 배치되고 Skills 열은 가능한 만큼 자동 맞춤됩니다.
+- breakpoint는 특정 기기 이름이 아니라 이 콘텐츠가 겹치지 않고 읽히는 배치 전환 폭입니다. CSS 미디어쿼리로 대응하므로 화면 크기별 JavaScript 감지 코드는 필요하지 않습니다. 모바일 퍼스트 자체가 성능 향상을 보장하지는 않습니다.
+
+## 상태와 API 피드백
+
+`projectsState`는 프로젝트 모듈 안에서 `status`, `repositories`, `activeLanguage`, `message`를 함께 관리합니다. API 요청이나 필터 이벤트가 상태를 갱신하고 `renderProjects()`가 상태 문구, 카드, 필터 및 재시도 버튼을 함께 그려 데이터와 화면의 불일치를 줄입니다. 이는 React 등 상태 기반 UI가 사용하는 이벤트 → 상태 → 렌더링 흐름과 개념상 비슷하지만, 이 프로젝트는 프레임워크 없이 DOM을 직접 갱신합니다.
+
+로딩·성공·오류·빈 결과는 서로 다른 안내로 표시합니다. HTTP 403/429는 요청 제한, 404는 사용자를 찾지 못한 경우, 그 밖의 HTTP 실패는 상태코드를 표시합니다. 네트워크 실패와 잘못된 응답은 별도 안내를 제공하고 오류 상태에서 재시도할 수 있습니다. `map()`은 저장소별 카드 출력을 만들고 `filter()`는 이미 받은 목록에서 언어별 결과를 고르므로 필터를 눌러도 API를 다시 호출하지 않습니다.
+
+문의 폼은 필드 검증 뒤 전송 중 상태와 버튼 비활성화를 표시합니다. 성공 응답일 때만 폼을 초기화하고, HTTP/네트워크 실패에서는 값을 유지해 다시 제출할 수 있습니다. 실제 Formspree/Gmail 수신은 2026-12-17 사용자가 확인했으며, 자동화 회귀 검사는 mock 응답만 사용합니다.
+
+## HTML과 CSS 선택
+
+`header`는 사이트 상단, `nav`는 주요 이동 링크, `main`은 핵심 콘텐츠, `section`은 주제별 영역, `article`은 독립적으로 읽을 수 있는 카드, `footer`는 하단 정보를 표현합니다. `:root`의 색상·폰트·간격 변수와 `[data-theme="dark"].dark-mode` 재정의는 테마와 공통 스타일 값을 한곳에서 유지합니다. 다크 모드의 `data-theme`과 `dark-mode` class는 `renderTheme()`가 같은 상태에서 함께 갱신합니다.
 
 ## 로컬 실행
 
@@ -38,6 +64,7 @@ Visual Studio Code에서 프로젝트 폴더를 열고 Live Server 확장으로 
 - [Step 14 원문 요구사항 추적표](docs/original-requirements-traceability.md)
 - [보너스 검증](docs/bonus-verification.md)
 - [최종 체크리스트](docs/final-checklist.md)
+- [네이토 사전평가 응답 정리](docs/neito-evaluation-response.md)
 
 ## 배포 및 스크린샷
 

@@ -1,4 +1,4 @@
-﻿# OS 및 편집기 임시 파일
+# OS 및 편집기 임시 파일
 .DS_Store
 Thumbs.db
 .vscode/*
@@ -29,6 +29,8 @@ __pycache__/
 # Keep old screenshots private; allow only newly verified deployment captures
 screenshots/*
 !screenshots/step14b-*.png
+!screenshots/step16c2-*-local.png
+!screenshots/step16d-*.png
 !screenshots/archive/
 !screenshots/archive/step13/
 !screenshots/archive/step13/*.png

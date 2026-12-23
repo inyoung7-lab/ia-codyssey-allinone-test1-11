@@ -123,3 +123,28 @@
 - 변경 전 Step 13 캡처 9개를 `screenshots/archive/step13/`으로 옮겨 보존했습니다. 최신 배포에서 캡처 9개를 새로 생성하고 README 대표 3개를 교체했습니다. 기존 미검증 캡처 29개는 유지하고 공개하지 않았습니다.
 - GitHub API를 포함한 브라우저 재검증에서는 error/warning/page error/failed request가 없었습니다. Formspree 실제 POST는 0회였습니다.
 - 제출 폴더와 ZIP을 Step 14-B 최신 배포 캡처/문서로 갱신했습니다. ZIP 8개 파일을 읽고 SHA-256을 제출 폴더 원본과 대조해 모두 일치했습니다.
+
+## Step 16-B — 네이토 사전평가 FAIL 보완
+
+- 기준선: `main`, HEAD `e9f7d65cee317e38882003fa682e657d65cdc20d`, clean. 사용자가 전달한 기존 결과는 96/96 세부 항목, 21/21 원문, 4/4 bonus PASS이며 네이토는 9/15 PASS였습니다.
+- `js/app.js`를 실제 ES Module 진입점으로 추가하고 기존 4개 기능 모듈을 정적 import합니다. `index.html`은 app.js만 `type="module"` 및 `defer`로 로드해 기존 직접 로드와 중복을 제거했습니다. 모듈 파일은 합치지 않았습니다.
+- `js/theme.js` `renderTheme()`에서 같은 boolean을 사용해 `data-theme`과 `dark-mode` class를 갱신합니다. `style.css`는 두 값이 모두 dark일 때 관련 테마 변수를 적용합니다. class명은 원문을 확인할 수 없어 `dark-mode`를 선택했습니다.
+- `js/main.js`는 document 수준 내부 anchor 이벤트 위임을 유지하고, 별도의 nav 링크 click 루프를 제거했습니다. delegated handler 한 곳에서 smooth scroll과 mobile nav close를 수행합니다. 필터 렌더링은 기존 노드 교체 후 새 버튼에 리스너를 연결하는 구조를 유지했습니다.
+- README, `docs/ui-design.md`, `docs/evaluation-guide.md`, 원문 추적표에 layout, state, breakpoint, listener, 상태/HTTP 설명을 보완했습니다. `docs/neito-evaluation-response.md`는 #1–#15의 사용자 요약 결과와 문항 원문 미확인 상태를 분리해 기록했습니다.
+- 기존 checklist 96개 ID는 추가/삭제하지 않았습니다. 네이토 재평가 전이므로 15/15 PASS로 기록하지 않습니다. 실제 Formspree 발송, commit, push, 배포는 하지 않았습니다.
+
+## Step 16-C — 브라우저 회귀 테스트 보완 기록 (2026-12-23)
+
+- Chrome 158 + 임시 Playwright를 사용했습니다. 설치 도구는 프로젝트 파일/실행 의존성에 추가하지 않았습니다. 먼저 harness helper의 browser scope 문제로 테스트가 실행되지 않은 것을 확인했고, 이후 독립 smoke harness로 HTTP 검사를 다시 실행했습니다. 해당 실패는 제품 실패가 아닙니다.
+- app.js와 네 모듈 각 1회 로드, CSS 요청, 11개 target/boundary viewport의 overflow 없음, 768px nav breakpoint, dark-mode class/data-theme 일치, 모바일 Escape 닫힘을 확인했습니다. 정상 페이지 Console/pageerror/requestfailed는 각각 0입니다.
+- API는 실제 요청 1회(HTTP 200, 저장소 6/Python 3)를 확인했습니다. API 오류·빈 상태·복구/XSS와 Formspree 폼 검증·중복 방지·성공/실패/재시도는 mock으로 확인했고 실 Formspree 요청은 0회입니다.
+- 이번에는 스크린샷을 새로 만들지 않았습니다. 체크리스트 96개 ID는 고유하며 기록된 상태는 완료 93/일부 0/대기 3입니다. 전체 21개 원문 평가를 새 브라우저 세션에서 독립 재실행한 것으로 간주하지 않습니다.
+- Step 16-C 판정: PARTIAL. 전체 테스트가 아닌 smoke/선택 회귀를 확인했습니다. 네이토 재평가, commit, push, 배포는 하지 않았습니다.
+## Step 16-C2 — 미완료 회귀 항목 집중 검증 (2026-12-23)
+
+- browser 변수 접근 오류가 없는 새 하네스를 만들고 단일 HTTP smoke부터 실행했습니다. 이후 독립 BrowserContext 기반 검사에서 테마/storage/system preference, 메뉴·breakpoint, scroll threshold, typing/IntersectionObserver/reduced-motion, Contact 경계, Pages 유사 하위 경로를 확인했습니다.
+- 초기 두 harness assertion 문제를 제품 실패로 처리하지 않았습니다. CSS smooth scrolling으로 즉시 scroll position을 읽은 것과 disabled 버튼을 locator click한 것을 각각 바로 스크롤 설정 및 submit event dispatch로 고쳐 재검증했습니다. 두 동작 모두 통과했습니다.
+- 하위 경로 모든 정적 리소스와 모듈 요청은 성공했고 console/page errors/request failures는 0이었습니다. 프로젝트 API는 mock, 실제 Formspree 요청은 0회입니다. 실제 Pages/API 확인 결과를 추가로 만들지 않았습니다.
+- Chrome full-page local HTTP mock 캡처 3개를 만들고 열어 확인했습니다: desktop light, mobile, desktop dark. 문서와 evidence index에 해당 파일을 로컬 mock 증빙으로 구분해 기록했습니다.
+- 체크리스트 표는 96 ID 모두 완료/진행 0/대기 0으로 집계됩니다. 이 상태는 앞서 전달된 93/0/3과 달라 대기 항목을 추정하거나 재작성하지 않았습니다. Step 16-C2는 PARTIAL에서 PASS로 갱신합니다. 네이토 재평가 및 Git 작업은 하지 않았습니다.
+- 보충: 첫 시각 캡처 구동에서 API route mock 연결을 빠뜨려 최대 4회 페이지 요청 시도가 있었고, 첫 캡처에서만 실제 저장소 6개 응답이 화면에 나타났습니다. 응답별 로그는 없어 나머지는 미확인입니다. 최종 캡처는 모두 mock으로 덮어썼고 이 누락을 test-report에 기록했습니다.

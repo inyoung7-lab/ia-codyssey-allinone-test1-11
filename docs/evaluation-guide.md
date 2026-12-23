@@ -1,4 +1,4 @@
-﻿# 평가 대비 가이드
+# 평가 대비 가이드
 
 ## 기능 설명
 
@@ -9,7 +9,7 @@
 - `trim()`은 앞뒤 공백을 제거해 공백만 입력한 값을 빈 값으로 봅니다.
 - 정규표현식은 이메일이 일반적인 `문자@문자.문자` 구조인지 확인합니다. 각 필드 오류는 인접한 텍스트에 표시하고 `aria-invalid`, `aria-describedby`로 보조 기술에 전달합니다.
 - 첫 오류 필드로 포커스를 옮겨 어디를 고칠지 안내합니다.
-- 폼의 `action`과 `formspreeEndpoint`는 `https://formspree.io/f/mzegvwjv`입니다. 필드 검증을 통과한 경우에만 `FormData`를 만들어 `POST`하고 `Accept: application/json` 헤더를 보냅니다. 제출 중 버튼을 비활성화해 중복 제출을 막습니다. `response.ok`인 경우에만 성공 메시지와 폼 초기화를 하고, HTTP 또는 네트워크 오류에서는 입력값을 보존해 재시도할 수 있게 합니다. 코드 경로는 mock 응답으로 검증했으며 실제 수신은 사용자가 1회 수동 테스트해야 합니다.
+- 폼의 `action`과 `formspreeEndpoint`는 `https://formspree.io/f/mzegvwjv`입니다. 필드 검증을 통과한 경우에만 `FormData`를 만들어 `POST`하고 `Accept: application/json` 헤더를 보냅니다. 제출 중 버튼을 비활성화해 중복 제출을 막습니다. `response.ok`인 경우에만 성공 메시지와 폼 초기화를 하고, HTTP 또는 네트워크 오류에서는 입력값을 보존해 재시도할 수 있게 합니다. 실제 제출 성공과 Formspree/Gmail 수신은 2026-12-17 사용자가 확인했습니다. 이후 자동화에서는 mock만 사용했으며 추가 메일은 보내지 않았습니다.
 
 ### GitHub 저장소 요청과 프로젝트 카드
 
@@ -50,13 +50,47 @@
 - 프로젝트: 최초 요청/재시도 → `loading`, `success`, `error`, `empty` 상태 갱신 → `renderProjects()` → 상태 문구, 카드, 필터, 재시도 UI 렌더링
 - 언어 버튼: click → `activeLanguage` 변경 → `renderProjects()` → 결과 카드와 `aria-pressed`를 갱신 (API 재호출 없음)
 
+### 이벤트 리스너와 모듈 구성
+
+- `index.html`은 `js/app.js` 모듈 진입점을 한 번 포함하고, app.js는 네 기능 모듈을 정적 import로 연결합니다. 브라우저는 한 페이지 안에서 같은 ES Module을 한 번 평가합니다. 네 모듈은 각자 IIFE 안에서 DOM 조회와 이벤트 연결을 수행하고 전역 변수에 의존하지 않습니다.
+- HTML은 콘텐츠와 상호작용 요소의 의미/구조를 맡고 JavaScript는 `addEventListener`로 행동을 연결합니다. 인라인 핸들러와 마크업을 분리해 구조를 읽고 기능 파일을 따로 수정하기 쉽습니다.
+- `js/main.js`는 문서 click 이벤트를 위임해 내부 anchor의 조상을 찾습니다. 한 부모 리스너가 그 아래에서 발생한 클릭을 처리하는 것이 이벤트 위임입니다. 메뉴 버튼 등 고정 요소에는 직접 리스너를 둡니다.
+- `js/projects.js`의 필터는 새 버튼 노드를 만든 뒤 버튼마다 리스너를 붙입니다. 다음 렌더에서 `innerHTML`이 해당 노드를 대체하므로 이전 버튼 리스너가 현재 DOM에 남아 누적되지 않습니다. 최초 앱 모듈 로드도 한 번이어서 초기 리스너가 중복되지 않습니다.
+
+### Flexbox와 Grid
+
+- Flexbox는 한 축(주축)의 배치와 간격 조정에 적합합니다. `.header-inner`와 `.nav-list`는 로고·메뉴·제어를 한 줄 중심으로 정렬하므로 `display: flex`를 사용합니다 (`css/style.css:142-155`).
+- Grid는 행과 열을 함께 관리하는 2차원 배치에 적합합니다. `.projects-grid`는 `auto-fit`과 `minmax()`로 카드 열을 공간에 맞추고, `.skills-grid`와 `.about-cards`는 breakpoint별 카드 열을 조정합니다 (`css/style.css:500-505, 587-590, 987-1000, 1125-1127`).
+- Flexbox는 콘텐츠 길이에 따라 한 방향 흐름이 유연하고, Grid는 카드처럼 정렬된 행/열을 다루기 쉽습니다. 두 방식은 대체재가 아니라 배치 관계에 따라 선택합니다.
+
+### `projectsState` 중앙 관리
+
+`projectsState`는 전체 앱의 모든 상태가 아니라 프로젝트 모듈 상태를 한곳에 모은 객체입니다. `status`, `repositories`, `activeLanguage`, `message`를 요청/필터 이벤트가 갱신하고 `renderProjects()`가 그 값을 읽어 상태 문구, 필터, 프로젝트 카드 및 재시도 버튼을 일관되게 갱신합니다 (`js/projects.js:12-17, 100-143, 195-228`). 여러 변수와 화면 변경을 분산시키지 않아 로딩/오류/빈 결과와 카드가 서로 어긋날 가능성을 낮춥니다. React의 상태 기반 렌더링과 개념적으로 닮았지만, React를 사용하지 않고 직접 DOM을 렌더합니다.
+
+### 모바일 퍼스트 및 breakpoint
+
+- 좁은 화면에 필요한 콘텐츠와 조작을 기본 규칙으로 먼저 둡니다. 좁은 폭에서 1열 카드와 세로 흐름을 유지해 글자와 버튼을 읽고 누르기 쉽고, 공간이 늘 때만 열 수와 배치를 확장합니다.
+- 600px부터 container/section 간격을 늘리고 About/Skills 카드를 2열로 둡니다 (`style.css:987-1004`). 768px부터 메뉴를 가로 내비게이션으로 전환하고, Hero와 Contact를 넓은 배치로 바꿉니다 (`1006-1097`). 1024px부터 About 소개와 요약 카드를 좌우로 놓고 Skills 열을 자동 맞춤합니다 (`1099-1134`).
+- 이 숫자들의 당시 선택 근거를 기록한 별도 메모는 찾지 못했습니다. 현재 콘텐츠가 해당 폭에서 전환하도록 구현된 사실에 근거해 설명하며 특정 기기 분류라고 주장하지 않습니다. CSS media query만 사용해 장치 탐지 JavaScript를 추가하지 않습니다. 모바일 퍼스트 원칙만으로 성능 향상을 보장한다고 말하지 않습니다.
+
+### 기준값과 API/폼 피드백 설명
+
+- `js/main.js:67-75`: `scrollY >= 60`일 때 sticky header 그림자를 켜고, `scrollY >= 300`일 때 Top 버튼을 표시합니다. 각각 헤더가 스크롤 상태임을 알리고 작은 이동에서는 Top 버튼을 숨기는 기준입니다.
+- `js/projects.js:100-150, 153-192`: `loading`, `success`, `error`, `empty`를 분리해 안내합니다. `response.ok`가 false면 HTTP 상태별 오류를 만들고, 403/429는 제한, 404는 사용자 없음, 그 외 코드는 일반 HTTP 실패로 처리합니다. 네트워크 실패와 잘못된 JSON/형식도 구분하며 오류 시 재시도를 제공합니다.
+- `js/contact.js:110-157`: 빈 값/이메일 형식을 검사하고 필드 근처 오류를 표시합니다. 유효하면 전송 중 버튼을 막고 성공 응답만 폼을 비웁니다. 실패는 입력값을 보존합니다.
+- `map()`은 저장소 항목을 카드 결과로 변환하고, `filter()`는 로드한 배열에서 언어별 일부를 선택합니다. API 결과를 다시 받지 않으므로 필터 입력에 네트워크 지연이 없고 불필요한 요청도 발생하지 않습니다.
+
+### 네이토 사전평가 범위
+
+사용자가 공유한 결과 요약상 15개 중 9 PASS, 6 FAIL입니다. 평가 문항 원문 파일은 현재 프로젝트에 없어 PASS 9개를 번호별로 임의 매핑하지 않았습니다. FAIL 설명과 코드 근거, 이번 보완 및 기본 검사 상태는 [네이토 평가 응답 정리](neito-evaluation-response.md)에 기록합니다. Step 16-B 뒤에도 네이토 재평가 전까지 15/15 PASS로 보고하지 않습니다.
+
 ## 현재 검증 근거 및 제한
 
 - 체크리스트와 결과: [requirements-checklist.md](requirements-checklist.md), [test-report.md](test-report.md)
 - 코드: [contact.js](../js/contact.js), [projects.js](../js/projects.js), [main.js](../js/main.js), [theme.js](../js/theme.js)
-- Formspree 엔드포인트는 `index.html`의 폼 `action`과 `js/contact.js`의 `formspreeEndpoint`에 설정했습니다. 두 값이 일치하는지 확인해야 합니다.
-- 개발 셸에서 GitHub API 요청은 TLS 수신 오류가 발생했지만, 실제 Chrome 브라우저에서는 API 호출이 성공해 공개 저장소 5개가 카드로 표시되는 것을 확인했습니다. API 오류 코드와 빈 응답은 별도 mock 검증 결과로 구분합니다.
-- 사용자가 Step 05~07 인터랙션 일부를 Chrome에서 직접 확인했다고 보고했습니다. 변경 후 재확인이 필요한 경계값/시스템 테마/reduced-motion/overflow는 별도로 남아 있습니다.
+- Formspree endpoint는 index의 form action과 contact.js 설정에서 같은 주소를 사용합니다. 실제 전송 성공과 Formspree/Gmail 수신은 2026-12-17 사용자 확인 기록이며, Step 14 이후 자동화는 mock으로 수행해 실제 메일을 재전송하지 않았습니다.
+- 실제 GitHub API 성공과 API 실패/빈 응답 mock은 구분해 기록합니다. 공개 API 저장소 개수는 계정 저장소 변화에 따라 달라질 수 있으므로 개수를 고정 성공 조건으로 설명하지 않습니다.
+- Step 14-B 기록에서 배포본의 5개 viewport, 주요 인터랙션, 테마, 실제 API와 mock 상태를 확인했습니다. Step 16-C2에서 모듈 하위 경로, 테마/시스템 선호도, 메뉴/스크롤, observer/reduced-motion, Formspree mock, 로컬 시각 증빙을 추가 검증했습니다.
 
 ## 평가 질문
 

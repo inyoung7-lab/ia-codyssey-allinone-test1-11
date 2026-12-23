@@ -27,12 +27,6 @@
       menuButton.querySelector("span").textContent = isOpen ? "×" : "☰";
     });
 
-    siteNav.querySelectorAll("a[href^='#']").forEach((link) => {
-      link.addEventListener("click", () => {
-        if (!desktopViewport.matches) setMenuOpen(false);
-      });
-    });
-
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && siteNav.classList.contains("active")) {
         setMenuOpen(false);

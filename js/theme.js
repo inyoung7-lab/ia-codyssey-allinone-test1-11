@@ -16,11 +16,12 @@
 
   const renderTheme = (theme) => {
     currentTheme = theme;
+    const isDark = theme === "dark";
     document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.toggle("dark-mode", isDark);
 
     if (!themeButton) return;
 
-    const isDark = theme === "dark";
     themeButton.setAttribute("aria-pressed", String(isDark));
     themeButton.setAttribute("aria-label", isDark ? "라이트 모드로 전환" : "다크 모드로 전환");
     themeButton.title = isDark ? "라이트 모드로 전환" : "다크 모드로 전환";

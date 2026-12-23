@@ -8,7 +8,7 @@
 | B 시맨틱 구조, Hero 인사/CTA, About 소개/프로필, Skills, API Projects, 연락 폼, Footer | HTML-01–15, CONTENT-* | `index.html:18-205`; About의 단일 프로필 이미지/자기소개 DOM 및 배포 화면 확인 | PASS; 프로필 placeholder는 About의 소개 옆, Hero는 인사/타이핑/CTA를 유지 |
 | B 앵커, 이미지 대체 텍스트, label, 깨진 내부 링크·중복 ID 방지 | HTML-*, A11Y-* | `index.html:16-35, 42-199`; `img` alt, label-for, 모든 fragment 대상과 ID 대조 | PASS; 내부 앵커·ID 일치, ID 중복 없음, 폼 레이블 연결 |
 | C CSS 변수/다크 테마, flex nav, auto-fit/minmax grid, mobile-first, 768/1024 breakpoint, hover/transition/shadow | CSS-* | `css/style.css`의 `:root`, `[data-theme="dark"]`, grid/flex 및 media query 규칙; 5 viewport 브라우저 검사 | PASS; 375, 768, 1024, 1280, 1440 폭 가로 넘침 없음 |
-| D defer, const/let, inline onclick/style 금지, 이벤트 리스너, DOM API, preventDefault | JS-*, INT-*, QA-* | defer `index.html:10-13`; `js/main.js`, `theme.js`, `projects.js`, `contact.js`; 소스 검색 및 실브라우저 조작 | PASS; 인라인 이벤트/스타일 없음, `var` 없음, 요청된 DOM API/이벤트 사용 |
+| D defer, const/let, inline onclick/style 금지, 이벤트 리스너, DOM API, preventDefault | JS-*, INT-*, QA-* | `index.html`의 `js/app.js` type=module/defer 진입점; `js/app.js`가 `main.js`, `theme.js`, `projects.js`, `contact.js`를 정적 import; 소스 검색, 로컬 HTTP 저장소 하위 경로와 5개 모듈/정적 리소스 응답은 Step 16-C2에서 확인 | PASS; 실제 GitHub Pages 재배포 검증은 이번 단계에서 수행하지 않음 |
 | D 동적 외부 내용의 안전한 렌더링 및 dead code 점검 | SEC-*, API-* | `js/projects.js:22-42, 54-68, 70-98, 128-143`; XSS escaping 및 HTTPS GitHub URL allowlist 코드 검토 | PASS; 외부 텍스트 escape, URL 검증. 런타임 CSP/정적 분석 도구는 범위 밖 |
 | E 메뉴 토글/Escape/링크 닫기, smooth scroll, header 60px, top 300px | INT-01–06 | `js/main.js:9-65, 67-82`; 실제 모바일 메뉴 및 Escape, 60/300px 임계값 실브라우저 검사 | PASS |
 | E 테마 저장·복원, Observer threshold .2/reduced-motion/fallback | INT-05–08, STATE-* | `js/theme.js:4-47`, `js/main.js:84-109`; media emulation, localStorage override, 소스 fallback 검사 | PASS; OS 선호도는 browser emulation으로만 검증 |
@@ -24,6 +24,12 @@
 | BONUS-04 시스템 light/dark 감지, 바뀜, 사용자 우선, localStorage | BONUS-04 | `js/theme.js:4-47`; color-scheme emulation 후 저장 사용자 선택이 시스템값보다 우선함 확인 | PASS |
 | 배포 HTTPS, 자산/레이아웃/메뉴/테마/스크롤/애니메이션/API/필터/폼/console 검증 | DEP-01, DEP-02, QA-01 | 최신 공개 Pages URL HTTP 200; Chrome 158 + Playwright, 5 viewport, live API와 격리된 mock API/Formspree 전체 회귀 | PASS; 배포 후 실 API/콘솔과 mock 경로를 구분해 기록 |
 | README URL/상대 이미지, 데스크톱·모바일·다크 증빙 및 thresholds/rate limit | DOC-03–09 | README 및 `screenshots/step14b-*`; `300px`, `60px`, `.2`, API 제한 문구 검사 | PASS; 최신 공개 URL에서 다시 촬영한 3개 대표 캡처 및 보조 증빙 연결 |
+
+## Step 16-B 변경 추적
+
+- `index.html`은 기능별 네 파일을 직접 중복 실행하지 않고 `js/app.js` 한 번을 모듈 진입점으로 불러옵니다. 네 파일은 app.js의 정적 import 대상으로 계속 유지됩니다. module script는 기본적으로 deferred이므로 DOM 파싱 뒤 실행되며, 명시적 `defer` 속성도 유지했습니다.
+- `js/theme.js`의 `renderTheme()`가 `data-theme`과 `dark-mode` class를 같은 `isDark` 값으로 설정합니다. CSS의 dark variable/hero 규칙은 두 상태가 함께 있을 때 적용되어 class도 실제 스타일 조건으로 쓰입니다.
+- 네이토 평가 문항 원문은 제공/발견되지 않아, 사용자가 전달한 FAIL 요약 외 #1–#15의 정확한 문구 및 번호별 PASS 매핑은 확인되지 않았습니다. 상세는 `neito-evaluation-response.md`에 불확실성으로 표시합니다.
 | 보존/공개 제한: 민감정보, staged 상태, 미검증 스크린샷 제외 | QA-*, 제출 준비 | git status/staged 확인, 대표 캡처 검토, 추적 불가 캡처를 제출 목록에서 제외하고 원본 유지 | PASS; 최신 Step 14-B만 대표 제출, Step 13은 archive, 추적 불가 로컬 파일은 공개하지 않음 |
 
 ## Step 14 브라우저 재검증 기록

@@ -296,3 +296,78 @@ Step 12 회귀 판정: PASS. 체크리스트는 96개 고유 ID, 완료 93, 일�
 - 이전 Step 13 캡처는 `screenshots/archive/step13/`로 이동해 보존했고, 추적 불가한 로컬 29개도 유지했습니다. 최종 README/증빙 색인에는 새 파일을 연결했습니다.
 - 소스 커밋 `b481e97`을 승인된 `main`에 push한 뒤 실제 배포된 DOM과 API를 검증했습니다. 이후 README/체크리스트/추적표/보너스/가이드/증빙과 최신 캡처를 최종 공개 commit으로 push하고 Pages README 이미지 링크 및 로컬/원격 commit을 재확인했습니다.
 - 제출 폴더에는 공식 5개 제출 항목(저장소 URL, Pages URL, 데스크톱/모바일/다크 캡처)과 체크리스트/보너스/평가/원문 추적 문서를 준비했습니다. ZIP 항목 8개 모두 압축 스트림을 읽어 SHA-256을 원본 제출 폴더와 비교했고 일치했습니다.
+
+## Step 16-B — 기본 정적 검증 (전체 브라우저 회귀는 Step 16-C)
+
+### 변경 구조
+
+- `index.html`에는 `js/app.js`를 가리키는 하나의 `type="module" defer` script가 있습니다. app.js 정적 import 4개 경로는 `main.js`, `theme.js`, `projects.js`, `contact.js`로 해석되며 각 파일이 유지됩니다. 기존 네 파일을 직접 부르는 중복 script는 없습니다.
+- ES Module은 기본적으로 문서 파싱 뒤 지연 평가됩니다. HTML의 명시적 `defer` 속성은 남겼지만 module script에서 추가 효과는 없습니다. app.js 의존 모듈은 import 순으로 평가되고 각 파일은 IIFE 안에서 실행됩니다. 실제 브라우저 smoke에서 모듈 실행 오류는 없었고 소스에는 executable `this` 참조가 없습니다.
+- 테마는 `renderTheme()`에서 같은 `isDark` 값으로 `documentElement.dataset.theme`과 `.dark-mode` class를 설정합니다. `[data-theme="dark"].dark-mode`는 CSS 변수와 hero 테마 조건으로 사용합니다.
+- 내부 anchor는 document click 위임 한 곳에서 이동과 모바일 메뉴 닫기를 처리합니다. 메뉴 버튼에는 직접 click listener를 둡니다. 프로젝트 filter는 render 시 기존 버튼 DOM을 교체한 다음 새 버튼 노드에 listener를 연결합니다.
+
+### Step 16-B 실제 결과
+
+- Node.js v24.14.1에서 `node --check`를 `js/app.js`, `main.js`, `theme.js`, `projects.js`, `contact.js`에 실행했고 모두 오류 없이 종료했습니다.
+- 정적 검사 결과: HTML script 1개, app.js 참조 1개, `type="module"` 1개, `defer` 있음, 기존 4개 feature script 직접 참조 0개. app.js의 정적 import 경로 4개 모두 존재합니다.
+- 임시 Python 3 정적 서버와 설치 Chrome 158 + Playwright smoke check: app.js 및 네 기능 JS 각 1요청; 모든 관련 로컬 모듈이 로드됐고 Console error/pageerror 0건. GitHub API는 빈 배열 mock으로 처리했고 Formspree 요청은 없습니다.
+- 테마 smoke: light 초기에서 `data-theme=light`/class 없음, 토글 후 `dark`/`.dark-mode`/localStorage 값 일치, reload 뒤 복원, 저장값 없는 emulated system dark에서 두 표시가 모두 dark. 메뉴도 열기 후 delegated About 링크를 클릭해 닫힘/ARIA/스크롤을 확인했습니다. 총 smoke 시나리오 8개 PASS.
+- `git diff --check` 통과. 체크리스트 ID 96개 고유, 수 변경 없음. `js/projects.js` 및 `js/contact.js`는 HEAD와 변경 없음. 삭제된 파일 없음. 변경된 main.js에서는 nav 링크별 close listener만 제거하고 document click 위임이 해당 동작을 맡습니다.
+- 전체 responsive/menu/scroll/API/form/reduced-motion/retry 회귀는 수행하지 않았습니다. 이 범위는 Step 16-C에 남아 있습니다. 네이토 재평가도 아직 없습니다.
+
+## Step 16-C — Chrome 브라우저 회귀 확인 (2026-12-23)
+
+### 자동화 환경과 결과 구분
+
+- 설치된 Chrome 158.0.8127.108을 headless 모드로 실행하고 임시 위치의 Playwright를 사용했습니다. Playwright는 프로젝트 의존성에 추가하지 않았습니다. `file://`에서는 ES module의 origin 제한으로 app.js가 초기화되지 않으며, HTTP 서버에서는 모듈을 정상 로드했습니다. 테스트는 HTTP 기준으로 수행했습니다.
+- 첫 자동화 harness 실행은 helper가 browser binding을 찾지 못해 10개 시나리오가 실제 동작에 진입하지 못했습니다. 이 10개는 제품 FAIL로 집계하지 않았습니다. harness를 교체해 모듈·레이아웃·테마·메뉴 검사를 다시 실행했습니다. 첫 임시 파일은 PowerShell 인코딩으로 손상됐으나 프로젝트 파일에는 영향이 없습니다.
+- 정상 HTTP smoke에서 app.js 및 main/theme/projects/contact.js 각 한 번 로드, CSS 로드, Console error 0, pageerror 0, requestfailed 0을 확인했습니다. 로컬 5500 포트가 사용 중이 아니어서 테스트 프로세스 안에서 정적 HTTP 서버를 열었습니다.
+
+### 레이아웃 및 인터랙션
+
+- 375×812, 768×1024, 1024×768, 1280×720, 1440×900과 599/600, 767/768, 1023/1024px 경계에서 `documentElement.scrollWidth > innerWidth`가 모두 false였습니다. 375/599px에서는 모바일 nav가 숨겨지고 768px부터 표시됐습니다. 프로젝트 카드 Grid는 확인한 폭에서 1/2/3열로 측정됐습니다.
+- Chrome 확인 중 theme 버튼 클릭 후 `data-theme=dark`, `.dark-mode` 존재가 일치했습니다. 모바일 메뉴를 열고 Escape 키를 입력한 뒤 `aria-expanded=false`였습니다. Step 16-B에서 확인한 reload 저장, 시스템 선호도 및 변경 반영, 사용자 설정 우선순위, 59/60·299/300px, observer/reduced-motion 동작은 이번 검증에서 전체 재실행하지 않았습니다.
+
+### API 및 Contact 검증
+
+- 실제 GitHub API는 이 검증에서 한 번 요청했고 HTTP 200, 저장소 6개, Python 3개를 확인했습니다. All/Python/다른 언어 필터와 HTTPS GitHub 링크를 확인했으며 필터 변경 중 추가 API 요청은 없었습니다.
+- API의 success/empty/403/429/404/500, 잘못된 JSON/구조, 네트워크 오류, 재시도 성공 및 HTML처럼 보이는 저장소명 안전 렌더링은 Playwright route mock으로 확인했습니다. 이 오류 응답들은 의도된 mock이므로 정상 페이지 Console/Network 실패에 합산하지 않습니다.
+- Contact 필수값, 공백, 이메일 형식·수정, POST/Accept, 전송 중 잠금/중복 차단, 성공 초기화, 503 실패 후 값 보존 및 재시도를 mock으로 확인했습니다. 실제 Formspree 요청은 0회입니다. 2026-12-17 사용자가 확인한 실제 제출/수신 기록은 별도 사용자 검증 근거로 유지합니다.
+
+### 체크리스트·제약
+
+- 체크리스트 ID는 96개이며 중복은 0개입니다. 문서상 기존 완료 93/일부 0/대기 3 상태를 유지했습니다. 원문 21개 및 bonus 4개 결과는 이전 단계 기록과 구현 근거를 대조했으며 네이토 재평가는 하지 않았습니다. 네이토 15/15 통과로 표기하지 않습니다.
+- 이번 실행에서 새 스크린샷은 만들지 않았습니다. 기존 증빙은 보존합니다. 이 결과는 실제 API 응답 1회와 mock 결과, 로컬 HTTP Chrome 결과를 구분한 기록이며 배포 URL 검증을 대체하지 않습니다.
+- 소스코드 변경, 실제 이메일 전송, commit/push/deploy는 없었습니다. JS 구문검사와 `git diff --check`는 통과했습니다.
+- 하위 경로 prefix를 사용하는 HTTP 배포 경로 검증은 이번에 완료하지 못했습니다. root local HTTP 경로에서 상대 모듈 로딩은 통과했습니다. file:// 제한과 구분해 기록합니다.
+
+## Step 16-C2 — 남은 회귀 항목 집중 검증 (2026-12-23)
+
+### 하네스 수정과 집중 검증
+
+- 새 Playwright 하네스는 각 시나리오가 자체 BrowserContext/Page를 만들고 `finally`에서 정리합니다. 첫 번째 단일 smoke부터 통과했습니다. 앞서 두 검사에서 발견한 실패는 하네스의 smooth scroll 측정 시점과 disabled submit 버튼을 Playwright 클릭으로 다시 누르려 한 동작이었습니다. 제품 변경 없이 즉시 스크롤 조건과 submit 이벤트 dispatch로 수정 후 재실행했습니다.
+- 최종 집중 기능 검사 8개가 통과했습니다: 하위 경로 단일 smoke, 테마·CSS·storage/reload, 시스템 테마 변경 및 사용자 선택 우선, 메뉴/반복 토글/링크 닫힘/768px reset, 스크롤 경계/reduced-motion, Observer/typing/reduced fallback, Contact 경계/mock, 하위 경로 리소스·오류 검사.
+
+### 미완료 동작 결과
+
+- 테마 토글에서 `data-theme`, `.dark-mode`, localStorage가 일치했고 저장 후 reload도 dark를 복원했습니다. CSS background 변수는 light `#f8fafc`에서 dark `#0f172a`로 바뀌었고 Hero gradient도 테마에 따라 바뀌었습니다. 시스템 dark→light 변경 반영과 사용자 선택 이후 시스템 변경 무시를 확인했습니다.
+- 햄버거 반복 토글 후 About 링크에서 닫혔고 768px 전환 시 닫힌 상태를 확인했습니다. 59px는 헤더 비활성, 60px는 활성, 299px는 Top 숨김, 300px는 표시였습니다. Top 클릭은 scrollY 0에 도달했습니다. reduced-motion에서 앵커 동작은 auto였습니다.
+- 일반 motion에서 Hero가 `Medical IT & AI Enthusiast`까지 완성됐습니다. IntersectionObserver가 실제 생성됐고 threshold 0.2, reveal 대상 14개를 측정했습니다. reduced-motion reload에서는 전체 타이핑 문구가 즉시 표시됐고 reveal 숨김 상태가 비활성화됐습니다.
+- Contact mock에서 공백 이름 및 잘못된 이메일이 차단됐고 올바른 이메일 입력 후 오류가 해제됐습니다. 지연 응답 중 버튼 disabled와 중복 submit 1회 차단, 503 실패 후 값 보존, 두 번째 mock 재시도를 확인했습니다. 실제 Formspree 요청은 0회입니다.
+
+### 하위 경로와 시각 증빙
+
+- 로컬 서버의 `/ia-codyssey-allinone-test1-11/` 경로에서 index, CSS, app.js 및 네 기능 모듈, favicon.svg, profile-placeholder.svg가 모두 로드됐습니다. API는 mock으로 격리했습니다. pageerror, console error, requestfailed, HTTP 4xx/5xx는 0건이며 실제 GitHub Pages 검증으로 해석하지 않습니다.
+- 실제 브라우저에서 아래 3개 full-page 캡처를 생성하고 열어 확인했습니다. reveal 대상 0개가 숨겨진 상태였고 가로 overflow가 없었습니다. 프로젝트 카드는 mock 상태입니다. 데스크톱 라이트/다크는 1440px, 모바일은 375px입니다.
+  - `screenshots/step16c2-desktop-light-local.png`
+  - `screenshots/step16c2-mobile-local.png`
+  - `screenshots/step16c2-desktop-dark-local.png`
+
+### 요구사항 문서 대조
+
+- 현재 `docs/requirements-checklist.md` 표를 직접 집계하면 96개 고유 ID 모두 `완료`, `진행 중` 0, `대기` 0입니다. 이전 대화에서 전달된 93/0/3과 현재 체크리스트 표가 일치하지 않습니다. 이번에는 기존 표를 그대로 두고 임의로 대기 ID를 만들어내지 않았습니다. 표의 대기 ID는 없으므로 별도 pending 사유도 없습니다.
+- 체크리스트 ID와 기록된 원문 21개/보너스 4개 근거를 대조했습니다. Step 16-B FAIL 6개 대응은 평가 응답 문서의 근거를 유지합니다. 네이토 재평가는 수행하지 않았으므로 네이토 15/15 PASS를 의미하지 않습니다.
+- 이번 브라우저 실행은 로컬 하위 경로이며 배포 사이트를 갱신하거나 검증하지 않았습니다. 실제 API를 다시 부르지 않았고 모든 프로젝트 캡처는 mock 상태입니다. 소스 파일은 변경하지 않았으며 commit/push/deploy와 실제 이메일 전송도 하지 않았습니다.
+- 원문 추적 문서는 21개 ID 목록이 아니라 14개 범주 행으로 원문 기준을 묶고 있습니다. 21/21 PASS는 기존 사용자가 전달한 집계로 보존했으며, 이번에 21개의 개별 항목을 새로 재계산/재검증했다고 주장하지 않습니다. 네이토 원문 평가 문항도 확보되지 않아 임의 문항을 추가하지 않았습니다.
+
+- API 호출 제한 관련 보충: 첫 캡처 자동화의 페이지 3회와 초기 다크 재촬영 1회에는 API route mock이 연결되지 않아 실제 GitHub API 요청이 시도됐을 수 있습니다. 첫 데스크톱 캡처에는 실제 저장소 6개가 나타나 최소 1회 실제 응답은 확인됐지만, 나머지 3회의 상태 로그는 저장하지 않았습니다. 해당 캡처는 모두 폐기/덮어쓰고 최종 3개 캡처는 mock route로 다시 생성했습니다. 이번 누락을 품질 기록에 남깁니다.

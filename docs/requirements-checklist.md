@@ -6,8 +6,8 @@
 |---|---|---|---|---|
 | BAS-01 | `index.html`, `css/`, `js/`, `images/` 기본 구성 | 프로젝트 루트, `css/`, `js/`, `images/` | 파일 트리 확인 | 완료 (Step 02~04 구현) |
 | BAS-02 | 외부 CSS 파일 연결 | `index.html`, `css/style.css` | HTML 참조 및 로컬 HTTP 응답 확인 | 완료 (Step 02~04 구현) |
-| BAS-03 | 외부 JavaScript 연결 | `index.html`, `js/*.js` | 각 script 참조, defer 및 로컬 HTTP 응답 확인 | 완료 (Step 02~04 구현) |
-| BAS-04 | JavaScript에 `defer` 적용 | `index.html` | script 요소 속성 확인 | 완료 (Step 02~04 구현) |
+| BAS-03 | 외부 JavaScript 연결 | `index.html`, `js/app.js`, `js/*.js` | defer module 진입점과 네 기능 모듈 import/실행 경로 확인 | 완료 (Step 16-B; app.js가 네 기능 모듈을 import) |
+| BAS-04 | JavaScript에 `defer` 적용 | `index.html` | module script의 기본 지연 실행과 명시적 defer 속성 존재 확인 | 완료 (Step 16-B; module은 기본 deferred이고 명시적 defer는 추가 효과 없음) |
 | BAS-05 | VS Code 및 Live Server 개발 환경 | 개발 환경 | VS Code 확장 목록 및 Live Server 실행 확인 | 완료 (Step 02~04 구현) |
 | HTML-01 | 시맨틱 `header` 사용 | `index.html` | DOM 요소 확인 | 완료 (Step 02~04 구현) |
 | HTML-02 | 시맨틱 `nav` 사용 | `index.html` | DOM 요소 확인 | 완료 (Step 02~04 구현) |
@@ -140,3 +140,9 @@
 - 로컬 `debug.log`의 Chrome Crashpad CreateFile 권한 거부는 페이지 Console과 무관합니다. 기존 `.gitignore`의 `debug.log` 제외 규칙을 확인했습니다.
 - 실제 Chrome screenshot을 생성·열어 검토했고 mock 화면에는 파일명/증빙 색인에 mock을 표시했습니다. DevTools 창 자체 캡처는 확보하지 않았습니다.
 - Step 13-C 최종: Pages `main / (root)` 설정과 공개 HTTPS URL 200을 확인했습니다. Chrome Playwright에서 375×812, 768×1024, 1024×768, 1280×720, 1440×900과 기능 회귀 30/30 PASS. 새 스크린샷 9개를 확인해 README/증빙 색인에 추가했습니다. 96개 ID, 중복 0, 완료 96/일부 0/대기 0. 실제 Formspree 요청은 0회입니다.
+
+## Step 16-B 사전평가 설명 보완 기록
+
+- 기존 96개 ID는 추가/삭제하지 않았습니다. BAS-03/04의 검증 위치는 `js/app.js` 진입 모듈과 그 정적 import 그래프로 갱신했습니다.
+- 테마는 `renderTheme()`에서 `data-theme`과 `dark-mode` class를 같은 값으로 갱신합니다. 네이토 재평가 전이므로 15/15 평가 통과로 처리하지 않습니다.
+- 세부 평가 근거와 검증 범위는 [네이토 평가 응답 정리](neito-evaluation-response.md)를 참조합니다. 이 단계의 정적 검사는 Step 16-C 전체 브라우저 회귀를 대체하지 않습니다.

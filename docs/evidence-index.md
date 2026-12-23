@@ -34,3 +34,13 @@
 - [보너스 검증](bonus-verification.md)
 - [최종 체크리스트](final-checklist.md)
 - [평가 가이드](evaluation-guide.md)
+
+## Step 16-C2 로컬 HTTP 증빙 (2026-12-23)
+
+다음 이미지는 설치된 Chrome 158 + Playwright로 저장소 하위 경로를 흉내 낸 로컬 HTTP 서버에서 촬영했습니다. GitHub Pages의 실제 배포 캡처가 아니며 프로젝트 카드에는 API mock 데이터가 표시됩니다.
+
+- `screenshots/step16c2-desktop-light-local.png` — 1440px 전체 페이지, 라이트 모드
+- `screenshots/step16c2-mobile-local.png` — 375px 전체 페이지, 라이트 모드
+- `screenshots/step16c2-desktop-dark-local.png` — 1440px 전체 페이지, 다크 모드
+
+상세 결과는 [테스트 리포트](test-report.md)의 Step 16-C2 항목을 참조합니다.
