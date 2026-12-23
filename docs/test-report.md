@@ -406,3 +406,9 @@ Step 12 회귀 판정: PASS. 체크리스트는 96개 고유 ID, 완료 93, 일�
 - 처음에는 Top 버튼 결과를 smooth scroll 도중 읽는 harness 타이밍 문제로 한 assertion이 실패했습니다. 일반 motion에서는 완료까지 대기하고, reduced-motion context에서도 별도 확인해 동작을 재검증했습니다. 제품 코드 결함은 발견하지 않았습니다.
 - 실제 Formspree, 네이토 재평가, Codyssey 제출은 하지 않았습니다. Step 16-C2 로컬 mock 캡처와 이 실제 Pages 캡처는 별개입니다.
 - 상위 테스트 로그의 menu/scroll 묶음은 Top의 smooth animation 진행 중인 scrollY=116 프레임에서 읽혀 실패 판정이 났습니다. 같은 배포에서 reduced-motion context로 59/60·299/300과 Top=0을 다시 통과했고, 일반 motion에서는 smooth anchor 및 Top 이동 완료 후 scrollY=1을 확인했습니다. 최종 기능 결과는 PASS이며 해당 초기 assertion은 harness timing 한계입니다.
+
+### 제출 패키지 및 최종 Git 상태
+
+- 기존 구성 그대로 Desktop ia-codyssey-allinone-test1-11-submission 폴더와 같은 이름의 ZIP을 갱신했습니다. 8개 파일(3개 실제 배포 캡처, bonus, evaluation guide, final checklist, original traceability, submission links)을 포함합니다. 마지막 문서 commit SHA를 submission-links에 기재했습니다.
+- 폴더 파일과 ZIP entry의 이름/개수를 대조했고 8개 전부 SHA256이 일치했습니다. 기존 29개 제외 캡처 및 debug.log는 제출 ZIP에 없습니다.
+- 인증 없이 생성됐던 로컬 기록 두 commit은 remote main으로 push됐고, 마지막 증빙/문서 commit도 push했습니다. 최종 fetch에서 local HEAD와 origin/main이 일치하며 작업 트리는 clean입니다.

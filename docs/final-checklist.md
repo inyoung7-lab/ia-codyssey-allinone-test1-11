@@ -39,3 +39,5 @@
 - [x] 실제 Pages desktop/mobile/dark full-page 캡처 3개를 생성하고 열어 검토
 - [x] 실제 Formspree 0회, 네이토 평가 및 Codyssey 제출 미실행
 - 실제 Pages 캡처: step16d-desktop-1440-full.png, step16d-mobile-375-full.png, step16d-dark-1440-full.png. 자세한 결과는 docs/test-report.md Step 16-D2에 기록했습니다.
+
+- [x] Desktop 제출 폴더와 ZIP 각각 8개 파일, ZIP contents와 폴더 hashes 일치 확인

@@ -1,4 +1,4 @@
-﻿# 개발 로그
+# 개발 로그
 
 ## Step 01 — 요구사항 분석, 환경 구축 및 최종 보완
 
@@ -162,4 +162,6 @@
 - Chrome 158 + Playwright 실제 Pages: 실제 API 1회, HTTP 200/저장소 6개. 응답을 캡처에 재사용해 추가 API 요청을 피했습니다. 5개 주요 viewport+6 경계 폭 overflow 없음, theme/system/storage, menu/link/Escape, 59/60·299/300, Top 완료, typing/Observer, Formspree success/failure mock 통과. 실제 Formspree 0회.
 - Pages 캡처 step16d-desktop-1440-full.png, step16d-mobile-375-full.png, step16d-dark-1440-full.png를 생성하고 열어 확인했습니다. profile placeholder가 로드되고 모든 reveal가 나타났으며 잘림/겹침이 보이지 않았습니다.
 - 최초 스크롤 검증은 smooth 이동 도중 읽어 harness 판정이 실패했으나, reduced-motion 경계 검사와 smooth 완료를 기다리는 일반 motion 검증으로 정상 동작을 확인했습니다. 제품 결함은 아닙니다.
-- README/검증문서/요구사항·증빙 색인을 최신 Pages 결과에 맞게 갱신했습니다. 제출 폴더와 ZIP은 별도 최신 캡처/해시 갱신 작업 중입니다. 실제 이메일/네이토/플랫폼 제출은 실행하지 않았습니다.
+- README/검증문서/요구사항·증빙 색인을 최신 Pages 결과에 맞게 갱신했습니다. Desktop 제출 폴더와 ZIP 8개 구성을 최신 실제 Pages 캡처/문서로 교체하고 파일별 SHA256 일치를 확인했습니다. 실제 이메일/네이토/플랫폼 제출은 실행하지 않았습니다.
+
+- 최종 문서 commit 이후 submission-links.txt의 main commit 표기도 마지막 SHA로 업데이트하고 ZIP을 다시 압축/해시 검증했습니다. 제출물은 Desktop 폴더 및 같은 이름의 ZIP에 8개 파일로 유지합니다.
